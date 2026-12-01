@@ -1,0 +1,26 @@
+,tipo_pandas,tipo_estadistico,faltantes,porcentaje_faltante,distintos
+AGE,int64,Cuantitativa discreta,0,0.0,56
+BILL_AMT1,float64,Cuantitativa monetaria,0,0.0,22723
+BILL_AMT2,float64,Cuantitativa monetaria,0,0.0,22346
+BILL_AMT3,float64,Cuantitativa monetaria,0,0.0,22026
+BILL_AMT4,float64,Cuantitativa monetaria,0,0.0,21548
+BILL_AMT5,float64,Cuantitativa monetaria,0,0.0,21010
+BILL_AMT6,float64,Cuantitativa monetaria,0,0.0,20604
+EDUCATION,int64,Categórica nominal,0,0.0,7
+ID,int64,Identificador,0,0.0,30000
+LIMIT_BAL,float64,Cuantitativa monetaria,0,0.0,81
+MARRIAGE,int64,Categórica nominal,0,0.0,4
+PAY_0,int64,Categórica de estado,0,0.0,11
+PAY_2,int64,Categórica de estado,0,0.0,11
+PAY_3,int64,Categórica de estado,0,0.0,11
+PAY_4,int64,Categórica de estado,0,0.0,11
+PAY_5,int64,Categórica de estado,0,0.0,10
+PAY_6,int64,Categórica de estado,0,0.0,10
+PAY_AMT1,float64,Cuantitativa monetaria,0,0.0,7943
+PAY_AMT2,float64,Cuantitativa monetaria,0,0.0,7899
+PAY_AMT3,float64,Cuantitativa monetaria,0,0.0,7518
+PAY_AMT4,float64,Cuantitativa monetaria,0,0.0,6937
+PAY_AMT5,float64,Cuantitativa monetaria,0,0.0,6897
+PAY_AMT6,float64,Cuantitativa monetaria,0,0.0,6939
+SEX,int64,Categórica nominal,0,0.0,2
+default.payment.next.month,int64,Categórica binaria,0,0.0,2
