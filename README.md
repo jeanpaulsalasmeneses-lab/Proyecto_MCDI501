@@ -1,38 +1,60 @@
-# MCDI501 – Fase 2 | Riesgo crediticio UCI
+# MCDI501 · Grupo 7 · Riesgo de incumplimiento en tarjetas de crédito
 
-Trabajo de análisis descriptivo e inferencial del archivo `UCI_Credit_Card.csv`. La ficha [UCI](https://doi.org/10.24432/C55S3H) se usa exclusivamente como diccionario y referencia de procedencia. No se incorporan datos externos.
+Análisis exploratorio e inferencial del dataset *Default of Credit Card Clients* (Taiwán, 2005; 30.000 clientes; montos en NT$) para el curso MCDI501 Estadística Computacional para la Toma de Decisiones (UNAB).
 
-## Contenido
+**Equipo:** Jairo Barraza, Javier Huamani, Jean Paul Salas y Pavel Chávez.
+**Docente:** Dr. Jean Paul Maidana González.
 
-- `Fase2_Riesgo_Crediticio_UCI.ipynb`: notebook ejecutado, con código, tablas, figuras y explicaciones.
-- `UCI_Credit_Card.csv`: CSV original proporcionado por el equipo.
-- `Informe_Fase2_Riesgo_Crediticio_UCI.pdf`: informe técnico de ocho páginas, con campos de portada pendientes.
-- `resultados/`: tablas CSV y figuras PNG generadas por el notebook.
-- `requirements.txt`: dependencias del entorno probado.
-- `generar_informe.py`: fuente de la versión PDF, permite completar portada y URL. Los textos interpretativos corresponden al CSV original; si se modifica el dataset, revisar también la narrativa antes de regenerar.
+## Entregable de la Sumativa 1
 
-## Ejecutar con VS Code o Jupyter
+| Archivo | Contenido |
+| --- | --- |
+| `Fase2_Riesgo_Crediticio_UCI_02.ipynb` | Notebook consolidado: calidad de datos, EDA univariado y bivariado (ID1.2), intervalos de confianza (ID1.3) y pruebas de hipótesis (ID1.4). |
+| `resultados_consolidado/` | Tablas CSV y figuras PNG que genera el notebook. |
+| Informe PDF (máximo 8 páginas) | En preparación. Se agregará a la raíz del repositorio. |
 
-1. Descomprimir este ZIP en una carpeta propia. Abrir esa carpeta en VS Code. Instalar las extensiones Python y Jupyter si aún no están instaladas.
-2. En la terminal de la carpeta, crear un entorno con Python 3.13 (versión probada): `python -m venv .venv`.
-3. Activar el entorno en Windows PowerShell: `.\.venv\Scripts\Activate.ps1` (o elegir el intérprete `.venv` en VS Code). Instalar: `python -m pip install -r requirements.txt`.
-4. Abrir `Fase2_Riesgo_Crediticio_UCI.ipynb`, elegir el kernel del entorno y ejecutar **Run All / Ejecutar todo**. Mantener el CSV en la misma carpeta. Las salidas se guardan en `resultados/`.
-5. Crear el repositorio del grupo en GitHub y subir los archivos. Verificar que el evaluador pueda acceder. Si se publica el CSV, mantener la atribución original de UCI y verificar sus condiciones de reutilización.
-6. Completar la portada con el comando siguiente, reemplazando los textos y la URL por los reales (ejemplo de sintaxis, no un repositorio existente):
+## Estructura
 
-```powershell
-python generar_informe.py --integrantes "Nombre 1; Nombre 2; Nombre 3" --docente "Nombre docente" --fecha "DD/MM/AAAA" --github "https://github.com/USUARIO/REPOSITORIO"
+```
+Proyecto_MCDI501/
+├── Fase2_Riesgo_Crediticio_UCI_02.ipynb   ← entregable
+├── resultados_consolidado/                ← salidas del entregable
+├── UCI_Credit_Card.csv                    ← única fuente de datos
+├── requirements.txt
+└── anexos/                                ← versiones de trabajo integradas en el consolidado
 ```
 
-El script utiliza las fuentes DejaVu Sans de la instalación de Matplotlib; genera el PDF en la misma carpeta. Revisar que el informe conserve ocho páginas y que el enlace sea correcto, y subir el PDF actualizado al repositorio si corresponde.
+En `anexos/README.md` se explica el origen de cada notebook de trabajo.
 
-## Publicación con GitHub
+## Datos
 
-Puede hacerse desde la interfaz web del repositorio (Add file > Upload files) o desde Source Control en VS Code. No se ha creado un repositorio en nombre del equipo. No usar la URL de ejemplo como enlace de entrega.
+`UCI_Credit_Card.csv` contiene 30.000 registros y 25 columnas, sin faltantes explícitos ni ID duplicados. Su SHA-256 es `a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1`, y el notebook lo imprime al cargarlo. La ficha de UCI (Yeh, 2016, https://doi.org/10.24432/C55S3H) se usa como diccionario y referencia de procedencia; no se incorporan datos externos.
 
-## Controles y alcance
+## Cómo ejecutar
 
-- 30.000 registros; 25 columnas; 0 faltantes explícitos y 0 ID duplicados.
-- 14 variables cuantitativas; 10 categóricas (incluido objetivo); identificador excluido de los análisis.
-- Cuatro IC de medias y un IC de proporción; dos contrastes (Welch y chi-cuadrado) con tamaños de efecto y comprobación de supuestos.
-- Inferencias condicionales al supuesto de independencia y representatividad; no implican causalidad ni generalización a otros países o períodos.
+Requiere Python 3.13.
+
+```bash
+python -m venv .venv
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# Linux o macOS:        source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter.
+2. Abrir `Fase2_Riesgo_Crediticio_UCI_02.ipynb` y elegir el kernel de `.venv`.
+3. Ejecutar todo (**Run All**). Las salidas se regeneran en `resultados_consolidado/`.
+
+## Alcance
+
+- 14 variables cuantitativas y 10 categóricas (incluida la objetivo); el ID se excluye de los análisis.
+- Cuatro IC de medias y un IC de proporción. Dos contrastes (Welch y chi-cuadrado), con tamaños de efecto, supuestos y sensibilidad.
+- Las inferencias suponen independencia y representatividad. No implican causalidad ni se generalizan a otros países o períodos.
+
+## Uso de inteligencia artificial
+
+En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. La declaración completa está en la sección 6.3 del notebook y se incluirá en el informe.
+
+## Flujo de trabajo
+
+Cada cambio se hace en una rama propia y entra a `main` mediante un pull request revisado por el equipo. Los pendientes se registran como issues.
