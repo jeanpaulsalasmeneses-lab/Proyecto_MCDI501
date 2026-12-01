@@ -6,7 +6,7 @@ BILL_AMT3,float64,Cuantitativa monetaria,0,0.0,22026
 BILL_AMT4,float64,Cuantitativa monetaria,0,0.0,21548
 BILL_AMT5,float64,Cuantitativa monetaria,0,0.0,21010
 BILL_AMT6,float64,Cuantitativa monetaria,0,0.0,20604
-EDUCATION,int64,Categórica nominal,0,0.0,7
+EDUCATION,int64,Categórica ordinal,0,0.0,7
 ID,int64,Identificador,0,0.0,30000
 LIMIT_BAL,float64,Cuantitativa monetaria,0,0.0,81
 MARRIAGE,int64,Categórica nominal,0,0.0,4
