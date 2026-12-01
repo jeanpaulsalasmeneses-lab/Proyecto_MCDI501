@@ -51,6 +51,10 @@ python -m pip install -r requirements.txt
 - Cuatro IC de medias y un IC de proporción. Dos contrastes (Welch y chi-cuadrado), con tamaños de efecto, supuestos y sensibilidad.
 - Las inferencias suponen independencia y representatividad. No implican causalidad ni se generalizan a otros países o períodos.
 
+## Uso de inteligencia artificial
+
+En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. La declaración completa está en la sección 6.3 del notebook y se incluirá en el informe.
+
 ## Flujo de trabajo
 
 Cada cambio se hace en una rama propia y entra a `main` mediante un pull request revisado por el equipo. Los pendientes se registran como issues.
