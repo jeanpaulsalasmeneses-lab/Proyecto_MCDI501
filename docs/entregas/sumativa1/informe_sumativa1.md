@@ -28,18 +28,20 @@ Tabla: Situaciones detectadas en el control de calidad y decisión adoptada.
 |---|---|
 | `EDUCATION` 0, 5 y 6 (345 clientes) y `MARRIAGE` 0 (54), sin definición oficial | Se agrupan como «No documentado», aparte de «Otros», sin asignarles significado. |
 | Estados de pago −2 y 0, no definidos por UCI | Se conservan, con la interpretación de INSEAD Analytics (s. f.). El contraste agrupa ≤ 0 (sin atraso positivo) frente a ≥ 1. |
-| Código 1 en septiembre (3.688 clientes), casi ausente en los meses previos (28, 4, 2, 0 y 0) | La codificación no sería homogénea entre meses: los códigos se leen como gravedad, no como meses exactos. Se evalúa en 4.3. |
-| Facturas negativas (590 a 688 por mes) | Se conservan: son compatibles con saldos a favor. |
+| Código 1 casi solo en septiembre (3.688 clientes, frente a 28, 4, 2, 0 y 0), y estados que no se encadenan: 991 de los 2.667 clientes con `PAY_0` = 2 no tenían atraso en agosto | Los códigos se leen como categorías ordenadas de gravedad, no como meses exactos de atraso (sección 1.3). Se evalúa en 4.3. |
+| Facturas negativas (590 a 688 por mes) | Se conservan: son compatibles con saldos a favor (en septiembre, el 46 % sigue a un pago mayor que la factura previa y el 53 % arrastra saldo negativo; sección 1.3). |
 | 35 perfiles idénticos si se omite el ID | Se conservan (ID distintos no prueban que sea la misma persona). Se evalúa en 4.3. |
 | Valores fuera de 1,5 × IQR (167 en el límite; 2.395 a 2.994 por factura y pago mensual) | Se conservan por ser plausibles; se privilegian mediana e IQR, y el recorte P1–P99 solo se usa al graficar. |
 
-[[PENDIENTE: cuando se fusione el PR de Javier, citar aquí la sección 1.3 del notebook (coherencia entre estados de pago, facturas y pagos) y ajustar la fila del código 1.]]
+La sección 1.3 contrasta además pagos y facturas: cuando un pago cubre una factura completa, casi siempre es la del mes anterior (4.066 casos en septiembre, frente a 671 con la del mismo mes y 685 con la de dos meses antes), aunque solo el 16 % de quienes pagan coincide exactamente. Por eso, en el modelamiento cada pago se relacionará con la factura del mes anterior (`PAY_AMT1` con `BILL_AMT2`).
 
 # 2. Análisis exploratorio de datos
 
 > (15 pts) Estadística descriptiva de variables numéricas y categóricas con visualizaciones adecuadas; análisis bivariado (correlaciones y relaciones relevantes) con interpretación de cada hallazgo en el contexto del problema.
 
 ## 2.1 Estadística descriptiva
+
+La Tabla 2 resume cuatro variables cuantitativas representativas; el notebook reporta las 14 (sección 2.1). Todas tienen asimetría positiva, pero de intensidad muy distinta. La edad y el límite son moderadamente asimétricos (0,73 y 0,99; Figura 1). La factura y el pago de septiembre tienen colas muy largas: la media del pago (5.664 NT$) casi triplica su mediana (2.100 NT$), con asimetría de 14,67 y exceso de curtosis de 415. Por eso, el cliente típico se describe con la mediana y el IQR, y la media se reserva para estimar promedios de cartera. La moda de facturas y pagos es cero (meses sin consumo o sin pago), y el coeficiente de variación no se calcula para la factura porque incluye saldos negativos.
 
 Tabla: Medidas descriptivas de cuatro variables cuantitativas (n = 30.000; *exceso de curtosis).
 
@@ -49,8 +51,6 @@ Tabla: Medidas descriptivas de cuatro variables cuantitativas (n = 30.000; *exce
 | Edad (años) | 35,49 | 34 | 29 | 9,22 | 13 | 26,0 | 0,73 | 0,04 |
 | Factura de sep. (NT$) | 51.223 | 22.382 | 0 | 73.636 | 63.532 | — | 2,66 | 9,81 |
 | Pago de sep. (NT$) | 5.664 | 2.100 | 0 | 16.563 | 4.006 | 292,5 | 14,67 | 415,25 |
-
-La Tabla 2 resume cuatro variables cuantitativas representativas; el notebook reporta las 14 (sección 2.1). Todas tienen asimetría positiva, pero de intensidad muy distinta. La edad y el límite son moderadamente asimétricos (0,73 y 0,99; Figura 1). La factura y el pago de septiembre tienen colas muy largas: la media del pago (5.664 NT$) casi triplica su mediana (2.100 NT$), con asimetría de 14,67 y exceso de curtosis de 415. Por eso, el cliente típico se describe con la mediana y el IQR, y la media se reserva para estimar promedios de cartera. La moda de facturas y pagos es cero (meses sin consumo o sin pago), y el coeficiente de variación no se calcula para la factura porque incluye saldos negativos.
 
 ![Distribución de la edad y del límite de crédito, con su media y mediana (sección 2.1.1 del notebook).](resultados_consolidado/edad_limite.png){0.66}
 
@@ -118,7 +118,7 @@ Las pruebas se aplicaron a los predictores más discriminantes del análisis biv
 
 ## 4.3 Sensibilidad
 
-Ambas decisiones se mantienen al excluir los 35 perfiles repetidos (n = 29.965; t = −29,02; χ² = 4.072,98; sección 5.3). [[PENDIENTE: agregar la sensibilidad con PAY_0 ≥ 2 cuando el PR de Javier la incluya en el notebook. Cifras preliminares que hay que confirmar con la celda: 16,59 % frente a 69,55 %; RR = 4,19; V = 0,39. La asociación se mantiene, e incluso se refuerza, al excluir el código 1.]]
+Ambas decisiones se mantienen al excluir los 35 perfiles repetidos (n = 29.965; t = −29,02; χ² = 4.072,98; sección 5.3). Una segunda sensibilidad define el atraso como `PAY_0 ≥ 2`, lo que saca del grupo con atraso a los clientes con código 1, de significado dudoso (Tabla 1). El grupo con atraso baja a 3.130 clientes y las tasas pasan a 16,59 % sin atraso y 69,55 % con atraso: la decisión se mantiene y la asociación se refuerza (RR = 4,19; V = 0,39; sección 5.3). La conclusión de 4.2 no depende, por tanto, del código 1.
 
 # 5. Informe de avance del proyecto
 
