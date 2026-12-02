@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## Uso de inteligencia artificial
 
-En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. La declaración completa está en la sección 6.3 del notebook y se incluirá en el informe.
+En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. La declaración completa está en la sección 6.2 del notebook y se incluirá en el informe.
 
 ## Flujo de trabajo
 
