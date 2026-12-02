@@ -1,0 +1,4 @@
+estado,clientes,mes_anterior_sin_atraso (≤ 0),mes_anterior_con_atraso (≥ 1)
+PAY_0 = 2,2667,991,1676
+PAY_2 = 2,3927,1479,2448
+PAY_0 = 3,322,0,322

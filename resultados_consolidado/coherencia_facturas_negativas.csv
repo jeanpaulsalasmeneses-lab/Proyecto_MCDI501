@@ -1,0 +1,6 @@
+mes,facturas_negativas,pago_mayor_a_factura_previa,saldo_negativo_desde_mes_previo,otros_casos,mediana_monto
+Sep,590,269,315,6,-90.5
+Ago,669,293,357,19,-123.0
+Jul,655,280,363,12,-150.0
+Jun,675,284,372,19,-155.0
+May,655,229,414,12,-200.0
