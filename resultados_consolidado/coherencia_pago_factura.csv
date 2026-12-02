@@ -1,0 +1,5 @@
+mes_pago,clientes_que_pagan,igual_factura_mismo_mes,igual_factura_mes_anterior,igual_factura_2_meses_antes,pct_mes_anterior_sobre_pagos
+Sep,24751,671,4066,685,16.427619086097533
+Ago,24604,636,4087,704,16.611120143066167
+Jul,24032,644,4083,703,16.989846870838882
+Jun,23592,648,4361,626,18.485079688029842
