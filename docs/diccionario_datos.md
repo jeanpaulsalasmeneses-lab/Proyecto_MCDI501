@@ -94,6 +94,8 @@ El historial de pago describe el estado de cumplimiento del cliente en cada mes.
 
 Los códigos −2 y 0 se interpretan de acuerdo con material académico complementario de INSEAD (referencias al final). Esta lectura no permite verificar el estado contractual exacto de cada cliente. Para el contraste estadístico es más prudente distinguir atraso positivo (> 0) de ausencia de atraso positivo registrado (≤ 0).
 
+Los códigos positivos tampoco se comportan como meses de atraso literales (sección 1.3 del notebook): el código 1 casi solo aparece en septiembre (3.688 clientes, frente a 28 o menos en cada mes anterior), y 991 de los 2.667 clientes con PAY_0 = 2 no registraban atraso en agosto. Por eso PAY se trata como una escala ordenada de gravedad, no como un conteo exacto de meses.
+
 ### 4.2. ¿Qué es el crédito rotativo?
 
 Ejemplo ilustrativo: un cliente recibe un estado de cuenta de 100.000 NT$. El pago mínimo exigido es 10.000 NT$ y el cliente paga oportunamente esa cantidad. Puede mantener un saldo pendiente de 90.000 NT$, sujeto a intereses y a las condiciones de su contrato, sin necesariamente encontrarse en mora.
@@ -210,7 +212,7 @@ El dataset está desbalanceado. La documentación pública no especifica exhaust
 
 *Figura 4. Evolución de la facturación y los pagos del cliente ID 1.*
 
-En agosto y septiembre registra un código 2, asociado a dos meses de atraso. La facturación aumenta de julio a septiembre y en septiembre no se registra pago. En octubre la variable objetivo vale 1 (incumple).
+En agosto y septiembre registra un código 2, que según la ficha UCI corresponde a dos meses de atraso, aunque en julio figuraba con pago oportuno (−1): un ejemplo de que los códigos no se encadenan como meses literales. El pago de agosto (689 NT$) coincide con la factura de julio, coherente con que cada pago cubra el estado de cuenta del mes anterior. La facturación aumenta de julio a septiembre y en septiembre no se registra pago. En octubre la variable objetivo vale 1 (incumple).
 
 Este caso ayuda a interpretar los bloques de variables de manera conjunta. No demuestra por sí mismo causalidad, ni permite extrapolar el comportamiento de una sola persona al resto de la muestra.
 
@@ -299,7 +301,7 @@ Asimismo, se distingue entre las variables categóricas que utilizan códigos nu
 
 ## 13. Referencias y alcance
 
-Yeh, I.-C. (2016). *Default of Credit Card Clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
+Yeh, I.-C. (2009). *Default of credit card clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
 
 Yeh, I.-C., y Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473–2480.
 
