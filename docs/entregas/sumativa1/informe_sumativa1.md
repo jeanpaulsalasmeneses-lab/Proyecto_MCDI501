@@ -18,7 +18,7 @@ o de un archivo de resultados_consolidado/; la sección del notebook va entre pa
 
 > (15 pts) Carga del dataset seleccionado en Python; verificación de estructura y tipos de variables; identificación y documentación de faltantes, duplicados e inconsistencias; limpieza básica y reporte inicial de calidad de los datos.
 
-El proyecto usa el conjunto *Default of Credit Card Clients* (Yeh, 2016), con 30.000 clientes de un banco de Taiwán y 25 columnas: un identificador, el límite de crédito, cuatro variables demográficas (sexo, educación, estado civil y edad), seis estados de pago (`PAY_0` y `PAY_2` a `PAY_6`), seis montos facturados y seis montos pagados entre abril y septiembre de 2005. La variable objetivo indica si el cliente incumplió el pago del mes siguiente (Yeh y Lien, 2009). Los montos están en nuevos dólares taiwaneses (NT$). El notebook verifica la huella SHA-256 del archivo original, para que todo el equipo trabaje sobre la misma base.
+El proyecto usa el conjunto *Default of Credit Card Clients* (Yeh, 2009), con 30.000 clientes de un banco de Taiwán y 25 columnas: un identificador, el límite de crédito, cuatro variables demográficas (sexo, educación, estado civil y edad), seis estados de pago (`PAY_0` y `PAY_2` a `PAY_6`), seis montos facturados y seis montos pagados entre abril y septiembre de 2005. La variable objetivo indica si el cliente incumplió el pago del mes siguiente (Yeh y Lien, 2009). Los montos están en nuevos dólares taiwaneses (NT$). El notebook verifica la huella SHA-256 del archivo original, para que todo el equipo trabaje sobre la misma base.
 
 Los tipos de almacenamiento de pandas no coinciden con la escala de medición, así que cada variable se clasificó según su tipo estadístico (sección 1.1 del notebook): 14 cuantitativas (13 montos y la edad, discreta), sexo y estado civil como nominales, educación como ordinal (posgrado > universidad > secundaria), los seis estados de pago como categóricas de estado y el objetivo como binaria. El diccionario de datos del equipo documenta cada variable y sus códigos (Grupo 7, 2026). El control de calidad no encontró faltantes explícitos, duplicados exactos ni identificadores repetidos, pero sí seis situaciones que exigen una decisión (Tabla 1).
 
@@ -110,7 +110,7 @@ Las pruebas se aplicaron a los predictores más discriminantes del análisis biv
 
 **Supuestos.** Se usó la prueba χ² de independencia de Pearson sobre una tabla de 2 × 2, en la que cada cliente aporta una sola observación a una sola celda. La menor frecuencia esperada es 1.508,14, muy por encima del mínimo de 5, así que la aproximación es adecuada y no se aplica la corrección de Yates.
 
-**Resultado.** La tasa de incumplimiento es del 13,83 % (3.207 de 23.182) entre los clientes sin atraso positivo y del 50,29 % (3.429 de 6.818) entre los que tienen atraso (Figura 5b), una diferencia de 36,46 puntos porcentuales. El contraste entrega χ² = 4.065,30 con 1 grado de libertad y p < 10^−300^, así que se rechaza H0, también con Bonferroni. El riesgo relativo es 3,64 y la razón de momios, 6,30 (mayor porque el evento es frecuente; para comunicar el riesgo se usa el RR). La V de Cramér es 0,37, una asociación moderada (Cramér, 1946; Cohen, 1988; sección 5.2).
+**Resultado.** La tasa de incumplimiento es del 13,83 % (3.207 de 23.182) entre los clientes sin atraso positivo y del 50,29 % (3.429 de 6.818) entre los que tienen atraso (Figura 5b), una diferencia de 36,46 puntos porcentuales. El contraste entrega χ² = 4.065,30 con 1 grado de libertad y p < 10^−300^, así que se rechaza H0, también con Bonferroni. El riesgo relativo es 3,64 y la razón de momios, 6,30 (mayor porque el evento es frecuente; para comunicar el riesgo se usa el RR). La V de Cramér es 0,37, una asociación moderada (Cohen, 1988; Cramér, 1946; sección 5.2).
 
 **Implicancia.** Los clientes con atraso en septiembre son el 22,73 % de la cartera y concentran el 51,67 % de los incumplimientos: un seguimiento preventivo focalizado en ellos revisa menos de un cuarto de la cartera y llega a la mitad de los casos. No sirve, sin embargo, como regla única ni para rechazar clientes: el 48,33 % de quienes incumplen no tenía atraso, y la mitad del grupo con atraso no incumple.
 
@@ -150,24 +150,24 @@ Cohen, J. (1988). *Statistical power analysis for the behavioral sciences* (2.ª
 
 Cramér, H. (1946). *Mathematical methods of statistics*. Princeton University Press.
 
-Grupo 7. (2026). *Comprensión del dataset UCI Credit Card* [Diccionario de datos]. Repositorio del proyecto, `docs/diccionario_datos.md`.
+Grupo 7. (2026). *Comprensión del dataset UCI Credit Card* [Diccionario de datos]. GitHub. https://github.com/jeanpaulsalasmeneses-lab/Proyecto_MCDI501/blob/main/docs/diccionario_datos.md
 
-Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., … Oliphant, T. E. (2020). Array programming with NumPy. *Nature, 585*(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., … Oliphant, T. E. (2020). Array programming with NumPy. *Nature, 585*(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
 
 Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
 
-INSEAD Analytics. (s. f.). *Classification process: Credit card default* [Material académico]. https://inseaddataanalytics.github.io/INSEADAnalytics/CourseSessions/ClassificationProcessCreditCardDefault.html
+INSEAD Analytics. (s. f.). *Classification process: Credit card default* [Material académico]. Recuperado el 1 de diciembre de 2026, de https://inseaddataanalytics.github.io/INSEADAnalytics/CourseSessions/ClassificationProcessCreditCardDefault.html
 
-McKinney, W. (2010). Data structures for statistical computing in Python. En *Proceedings of the 9th Python in Science Conference* (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a
+McKinney, W. (2010). Data structures for statistical computing in Python. En S. van der Walt y J. Millman (Eds.), *Proceedings of the 9th Python in Science Conference* (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a
 
-Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., … SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*(3), 261–272. https://doi.org/10.1038/s41592-019-0686-2
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*(3), 261–272. https://doi.org/10.1038/s41592-019-0686-2
 
 Wasserman, L. (2004). *All of statistics: A concise course in statistical inference*. Springer.
 
 Waskom, M. L. (2021). seaborn: Statistical data visualization. *Journal of Open Source Software, 6*(60), 3021. https://doi.org/10.21105/joss.03021
 
-Welch, B. L. (1947). The generalization of «Student's» problem when several different population variances are involved. *Biometrika, 34*(1–2), 28–35. https://doi.org/10.1093/biomet/34.1-2.28
+Welch, B. L. (1947). The generalization of “Student's” problem when several different population variances are involved. *Biometrika, 34*(1–2), 28–35. https://doi.org/10.1093/biomet/34.1-2.28
 
-Yeh, I.-C. (2016). *Default of credit card clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
+Yeh, I.-C. (2009). *Default of credit card clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
 
 Yeh, I.-C., y Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473–2480. https://doi.org/10.1016/j.eswa.2007.12.020
