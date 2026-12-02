@@ -299,7 +299,7 @@ Asimismo, se distingue entre las variables categóricas que utilizan códigos nu
 
 ## 13. Referencias y alcance
 
-Yeh, I.-C. (2016). *Default of Credit Card Clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
+Yeh, I.-C. (2009). *Default of credit card clients* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H
 
 Yeh, I.-C., y Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473–2480.
 

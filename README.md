@@ -29,7 +29,7 @@ En `anexos/README.md` se explica el origen de cada notebook de trabajo.
 
 ## Datos
 
-`UCI_Credit_Card.csv` contiene 30.000 registros y 25 columnas, sin faltantes explícitos ni ID duplicados. Su SHA-256 es `a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1`, y el notebook lo imprime al cargarlo. La ficha de UCI (Yeh, 2016, https://doi.org/10.24432/C55S3H) se usa como referencia de procedencia; no se incorporan datos externos. El significado de cada variable, sus códigos y el tratamiento de los valores especiales están en [`docs/diccionario_datos.md`](docs/diccionario_datos.md).
+`UCI_Credit_Card.csv` contiene 30.000 registros y 25 columnas, sin faltantes explícitos ni ID duplicados. Su SHA-256 es `a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1`, y el notebook lo imprime al cargarlo. La ficha de UCI (Yeh, 2009, https://doi.org/10.24432/C55S3H) se usa como referencia de procedencia; no se incorporan datos externos. El significado de cada variable, sus códigos y el tratamiento de los valores especiales están en [`docs/diccionario_datos.md`](docs/diccionario_datos.md).
 
 ## Cómo ejecutar
 
