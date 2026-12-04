@@ -1,0 +1,6 @@
+Parámetro,Estimación S1,IC clásico S1,IC percentil,IC BCa,EE bootstrap (EE S1),Diferencias BCa vs clásico,Interpretación
+Media límite (NT$),"167.484,3","[166.016,1; 168.952,6]","[166.009,6; 168.947,1]","[165.993,6; 168.939,5]","748,6 (749,1)","ancho ×1,003; desplaz. máx. 0,76 % del ancho; centro -0,60 %; error MC ±0,69 %",Concordancia; diferencia dentro del error MC
+Media edad (años),"35,486","[35,381; 35,590]","[35,383; 35,591]","[35,383; 35,590]","0,053 (0,053)","ancho ×0,993; desplaz. máx. 0,86 % del ancho; centro +0,48 %; error MC ±0,75 %",Concordancia; diferencia dentro del error MC
+Media factura sep. (NT$),"51.223,3","[50.390,0; 52.056,6]","[50.406,1; 52.045,8]","[50.406,1; 52.045,8]","422,2 (425,1)","ancho ×0,984; desplaz. máx. 0,97 % del ancho; centro +0,16 %; error MC ±0,67 %",Concordancia; diferencia dentro del error MC
+Media pago sep. (NT$),"5.663,6","[5.476,1; 5.851,0]","[5.481,5; 5.853,9]","[5.485,3; 5.860,2]","95,5 (95,6)","ancho ×1,000; desplaz. máx. 2,45 % del ancho; centro +2,45 %; error MC ±0,72 %",Concordancia práctica; BCa se desplaza hacia la cola derecha por asimetría
+Proporción incumplimiento,"22,120 %","[21,650 %; 22,590 %]","[21,653 %; 22,583 %]","[21,653 %; 22,583 %]","0,237 % (0,240 %)","ancho ×0,990; desplaz. máx. 0,67 % del ancho; centro -0,18 %; error MC ±0,65 %",Concordancia; diferencia dentro del error MC
