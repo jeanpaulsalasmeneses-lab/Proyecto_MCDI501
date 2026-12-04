@@ -3,21 +3,21 @@ Genera el informe de la Sumativa 1 (PDF) desde informe_sumativa1.md.
 
 Uso, desde la raíz del repositorio:
 
-    python -m pip install -r docs/entregas/sumativa1/requirements-informe.txt
-    python docs/entregas/sumativa1/generar_informe.py            # borrador
-    python docs/entregas/sumativa1/generar_informe.py --final    # versión de entrega
+    python -m pip install -r S1/docs/entregas/sumativa1/requirements-informe.txt
+    python S1/docs/entregas/sumativa1/generar_informe.py            # borrador
+    python S1/docs/entregas/sumativa1/generar_informe.py --final    # versión de entrega
 
 - El texto se edita SOLO en informe_sumativa1.md. Este script le da el formato de la
   plantilla del curso (04-plantillas/latex/sumativa-1-analisis-exploratorio-inferencial):
   A4, márgenes de 2,5 cm, 11 pt, escala de grises, portada con logo, recuadro de la
   evaluación, índice automático y pie con el nombre del programa y el número de página.
-- Las figuras se toman de resultados_consolidado/, es decir, son las mismas que genera el
+- Las figuras se toman de S1/resultados_consolidado/ (RAIZ = carpeta S1), es decir, son las mismas que genera el
   notebook, para que cada figura del informe sea rastreable a una celda.
 - Los pendientes [[PENDIENTE: ...]] se ven en amarillo en el borrador; con --final el script
   se detiene si queda alguno, para no entregar un PDF con marcadores.
 - Avisa si el informe supera las 8 páginas (máximo del enunciado, sin anexos).
 
-Salida: docs/entregas/sumativa1/mcdi501_s1_grupo7.pdf
+Salida: S1/docs/entregas/sumativa1/mcdi501_s1_grupo7.pdf
 """
 
 import re
@@ -39,7 +39,7 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, Image, Ke
 from reportlab.platypus.tableofcontents import TableOfContents
 
 AQUI = Path(__file__).resolve().parent
-RAIZ = AQUI.parents[2]
+RAIZ = AQUI.parents[2]   # carpeta S1/ tras la reorganización en S1 y S2
 FUENTE_MD = AQUI / "informe_sumativa1.md"
 LOGO = AQUI / "logo_unab.png"
 SALIDA = AQUI / "mcdi501_s1_grupo7.pdf"

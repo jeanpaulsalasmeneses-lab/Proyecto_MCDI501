@@ -9,4 +9,4 @@ El entregable de la Sumativa 1 es `../Fase2_Riesgo_Crediticio_UCI_02.ipynb`, con
 | `Fase2_Riesgo_Crediticio_UCI_01.ipynb` | Jean Paul Salas | Primera versión del análisis inferencial. Se ejecuta desde esta carpeta y escribe sus salidas en `resultados/`. |
 | `resultados/` | — | Tablas y figuras de `Fase2_Riesgo_Crediticio_UCI_01.ipynb`. |
 
-Los dos notebooks ejecutables leen `../UCI_Credit_Card.csv`, la única fuente de datos del proyecto.
+Los dos notebooks ejecutables leen `../../UCI_Credit_Card.csv`, la única fuente de datos del proyecto.
