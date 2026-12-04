@@ -1,0 +1,3 @@
+prueba,estadistico_S1,p_S1,nota,excedencias,permutaciones,p_perm,rechaza_005,rechaza_0025
+Welch,-28.951587933509845,3.3641002455114755e-178,SciPy,0,10000,9.999000099990002e-05,True,True
+Chi-cuadrado,4065.3036799331635,0.0,0 por subdesbordamiento; p<1e-300,0,10000,9.999000099990002e-05,True,True
