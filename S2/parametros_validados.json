@@ -332,8 +332,8 @@
       "intervalo_confianza": "Percentil [-0.0821; -0.0643]; Fisher [-0.0842; -0.0617]; BCa [-0.0808; -0.0628]",
       "robustez": "Sensible (conclusión conservada en 3/5 escenarios; Spearman: -120,07 %; Winsor P1–P99: -42,08 %; Sin las 10 observaciones más influyentes: -15,40 %).",
       "observaciones_influyentes": "ID 28717 (-0.56 EE), ID 6774 (-0.32 EE), ID 27102 (-0.25 EE)",
-      "limitaciones": "Dominada por la cola de pagos altos.",
-      "recomendaciones_S3": "Usar log(1+pago) o razón pago/factura; reportar Spearman.",
+      "limitaciones": "Dominada por la cola de pagos altos: el r de Pearson subestima la asociación monótona.",
+      "recomendaciones_S3": "No usar el r de Pearson como medida de asociación; usar log(1+pago) o razón pago/factura y reportar Spearman.",
       "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
       "trazabilidad_S2": "§4, §6.4"
     },
