@@ -1,0 +1,3 @@
+Prueba,H₀,Estadístico S1,p paramétrico S1,p permutación,"Decisión (α = 0,05 / 0,025)",Efecto
+Welch: límite medio según incumplimiento,μ₁ = μ₀,"t = -28,9516 (gl = 11.982,13)","3,364e-178","0,000100 (b = 0; cota 95 %: 3.0 × 10^-4)",Rechaza / rechaza en ambas,"Δ = -47.990 NT$; d = -0,374"
+χ²: atraso sep. × incumplimiento,Independencia,"χ² = 4.065,30 (gl = 1)","≈ 10^-884,7","0,000100 (b = 0; cota 95 %: 3.0 × 10^-4)",Rechaza / rechaza en ambas,"RR = 3,635; V = 0,368"

@@ -1,0 +1,7 @@
+{
+    // Usar siempre el entorno del proyecto (.venv) para Python y los notebooks.
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    // Ejecutar cada notebook desde su propia carpeta (S1/ o S2/).
+    "jupyter.notebookFileRoot": "${fileDirname}"
+}

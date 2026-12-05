@@ -1,0 +1,472 @@
+{
+  "descripcion": "Resultados validados de S2 (Fase 3) para su lectura automatizada en S3.",
+  "commit_S1": "6624c15ba343412b701d0d6221c23ec44b494a48",
+  "sha256_dataset_LF": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+  "versiones": {
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "semilla": 5012026,
+  "remuestras_bootstrap": 10000,
+  "permutaciones": 10000,
+  "iteraciones_MC": 20000,
+  "fuentes_S1": {
+    "intervalos.csv": "cfd9f4172d600335da83c9e5a901da59fdbe3f0ddb0c4aed748af13ca6d4b0d1",
+    "pearson.csv": "937b02b925cb8ca8c2c5c92c3b51d1f2084f1cb894e4af1df76bbe7754249dd8",
+    "spearman.csv": "e6d3426d68656ada01f3f3b360e42f564e55a3d2b17e427dda7f769c73ef1e1a",
+    "contingencia.csv": "fc843447de0f3ae32a08768027f2d80637f6cab3cfa468e52782492141993c06",
+    "grupos_welch.csv": "c930a5d897553a4835ae2a371a36f33849cc3de2861f4736db7aaf76d76f655e",
+    "sensibilidad_umbral_atraso.csv": "3c1f514c841861a61abf5fcd7b1268999779b0ea14da0198bee68e906e4f555b",
+    "tasas_PAY_0.csv": "31511528bbea3d830bcccc3f3ee7d8b380628f7020f3553fa70f821be3d754b6",
+    "tasas_PAY_2.csv": "c85467ad356ffa4e6c6586cb13e044f621a021446314a3b94f8a825f09fbb992"
+  },
+  "parametros_S3": {
+    "tasa_incumplimiento": {
+      "estimacion": 0.2212,
+      "IC95_BCa": [
+        0.21653333333333333,
+        0.22583333333333333
+      ]
+    },
+    "grupos_PAY_0": {
+      "PAY_0<=0": {
+        "n": 23182,
+        "incumplen": 3207,
+        "tasa": 0.13834009145026313
+      },
+      "PAY_0=1": {
+        "n": 3688,
+        "incumplen": 1252,
+        "tasa": 0.33947939262472887
+      },
+      "PAY_0>=2": {
+        "n": 3130,
+        "incumplen": 2177,
+        "tasa": 0.6955271565495208
+      }
+    },
+    "RR": {
+      "umbral_1": [
+        3.6354856085841116,
+        3.4933670888415693,
+        3.7841187419167643
+      ],
+      "umbral_2": [
+        4.191256940230012,
+        4.047387054594535,
+        4.343271087524279
+      ]
+    },
+    "correlaciones": {
+      "BILL_AMT1|BILL_AMT2": {
+        "metodo": "Pearson",
+        "r": 0.9514836727518136,
+        "IC95": [
+          0.9461688899854249,
+          0.9564668758859933
+        ]
+      },
+      "atraso_sep|default.payment.next.month": {
+        "metodo": "Pearson (phi)",
+        "r": 0.36811699589184577,
+        "IC95": [
+          0.3556850673792307,
+          0.38038750527681625
+        ]
+      },
+      "LIMIT_BAL|default.payment.next.month": {
+        "metodo": "Pearson",
+        "r": -0.1535198763935072,
+        "IC95": [
+          -0.1638308361992986,
+          -0.14316805797757506
+        ]
+      },
+      "PAY_AMT1|default.payment.next.month": {
+        "metodo": "Pearson",
+        "r": -0.07292948777785163,
+        "IC95": [
+          -0.08207021487647309,
+          -0.06431749311927704
+        ]
+      },
+      "AGE|default.payment.next.month": {
+        "metodo": "Spearman",
+        "r": 0.00514886351984466,
+        "IC95": [
+          -0.006534116352200189,
+          0.016652987358508863
+        ]
+      }
+    },
+    "monte_carlo": [
+      {
+        "umbral": "PAY_0 ≥ 1",
+        "capacidad": 6818,
+        "total_medio": 6636.4412,
+        "ganancia_media": 1920.77625,
+        "ganancia_teorica": 1920.8584,
+        "DE_ganancia": 45.09498269,
+        "DE_teorica": 45.4762405884,
+        "ganancia_P025": 1834.0,
+        "ganancia_P975": 2009.0,
+        "dif_relativa_media": 1.274389787,
+        "dif_relativa_P025": 1.1788244094,
+        "dif_relativa_P975": 1.3742414026,
+        "razon_medias": 2.2734273114,
+        "precision_A": 0.2212308155,
+        "precision_B": 0.5029521781,
+        "cobertura_A": 0.2272830679,
+        "cobertura_B": 0.516725677,
+        "prob_supera": 1.0,
+        "prob_supera_cota_inf_95": 0.9998502246,
+        "EE_MC": 0.3188696806
+      },
+      {
+        "umbral": "PAY_0 ≥ 2",
+        "capacidad": 3130,
+        "total_medio": 6636.35225,
+        "ganancia_media": 1484.45725,
+        "ganancia_teorica": 1484.644,
+        "DE_ganancia": 32.1787996388,
+        "DE_teorica": 32.4834737653,
+        "ganancia_P025": 1421.0,
+        "ganancia_P975": 1547.0,
+        "dif_relativa_media": 2.1473861604,
+        "dif_relativa_P025": 1.946863265,
+        "dif_relativa_P975": 2.3636363636,
+        "razon_medias": 3.1440823681,
+        "precision_A": 0.2211983546,
+        "precision_B": 0.6954658466,
+        "cobertura_A": 0.1043272492,
+        "cobertura_B": 0.3280302153,
+        "prob_supera": 1.0,
+        "prob_supera_cota_inf_95": 0.9998502246,
+        "EE_MC": 0.2275384744
+      }
+    ]
+  },
+  "resultados_validados": [
+    {
+      "identificador": "H01",
+      "variable_relacion": "Media límite (NT$)",
+      "resultado_S1": 167484.3226666667,
+      "IC_S1": "[166016; 168953] (t de Student)",
+      "metodo_validacion": "Bootstrap no paramétrico (B = 10.000): percentil y BCa; jackknife",
+      "resultado_S2": 167484.3226666667,
+      "IC95_LI": 165993.6324767813,
+      "IC95_LS": 168939.5207654549,
+      "intervalo_confianza": "BCa [165994; 168940]; percentil [166010; 168947]; EE boot 748.6",
+      "robustez": "Moderadamente sensible (conclusión conservada en 5/5 escenarios; Sin facturas negativas: -1,82 %).",
+      "observaciones_influyentes": "ID 2198 (-0.04 EE), ID 14920 (-0.03 EE), ID 18007 (-0.03 EE)",
+      "limitaciones": "Supone clientes independientes; sin evidencia de muestreo probabilístico; la media es sensible a la cola derecha.",
+      "recomendaciones_S3": "Usar como descriptor de la cartera.",
+      "trazabilidad_S1": "§4 (intervalos.csv)",
+      "trazabilidad_S2": "§2.2, §6.2, §6.3"
+    },
+    {
+      "identificador": "H02",
+      "variable_relacion": "Media edad (años)",
+      "resultado_S1": 35.4855,
+      "IC_S1": "[35.3812; 35.5898] (t de Student)",
+      "metodo_validacion": "Bootstrap no paramétrico (B = 10.000): percentil y BCa; jackknife",
+      "resultado_S2": 35.4855,
+      "IC95_LI": 35.3829717247,
+      "IC95_LS": 35.5900402488,
+      "intervalo_confianza": "BCa [35.383; 35.59]; percentil [35.3833; 35.5909]; EE boot 0.05285",
+      "robustez": "Robusto (conclusión conservada en 3/3 escenarios; sin cambios materiales).",
+      "observaciones_influyentes": "ID 18246 (-0.03 EE), ID 247 (-0.02 EE), ID 25137 (-0.02 EE)",
+      "limitaciones": "Supone clientes independientes; sin evidencia de muestreo probabilístico; la media es sensible a la cola derecha.",
+      "recomendaciones_S3": "Usar como descriptor de la cartera.",
+      "trazabilidad_S1": "§4 (intervalos.csv)",
+      "trazabilidad_S2": "§2.2, §6.2, §6.3"
+    },
+    {
+      "identificador": "H03",
+      "variable_relacion": "Media factura sep. (NT$)",
+      "resultado_S1": 51223.3309,
+      "IC_S1": "[50390; 52056.6] (t de Student)",
+      "metodo_validacion": "Bootstrap no paramétrico (B = 10.000): percentil y BCa; jackknife",
+      "resultado_S2": 51223.3309,
+      "IC95_LI": 50406.1374738357,
+      "IC95_LS": 52045.8367834745,
+      "intervalo_confianza": "BCa [50406.1; 52045.8]; percentil [50406.1; 52045.8]; EE boot 422.2",
+      "robustez": "Moderadamente sensible (conclusión conservada en 5/5 escenarios; Sin facturas negativas: +4,69 %). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "ID 2198 (-0.07 EE), ID 27558 (-0.05 EE), ID 26548 (-0.05 EE)",
+      "limitaciones": "Supone clientes independientes; sin evidencia de muestreo probabilístico; la media es sensible a la cola derecha.",
+      "recomendaciones_S3": "Usar mediana/IQR para describir; transformar log(1+x) si el modelo lo requiere.",
+      "trazabilidad_S1": "§4 (intervalos.csv)",
+      "trazabilidad_S2": "§2.2, §6.2, §6.3"
+    },
+    {
+      "identificador": "H04",
+      "variable_relacion": "Media pago sep. (NT$)",
+      "resultado_S1": 5663.5805,
+      "IC_S1": "[5476.15; 5851.02] (t de Student)",
+      "metodo_validacion": "Bootstrap no paramétrico (B = 10.000): percentil y BCa; jackknife",
+      "resultado_S2": 5663.5805,
+      "IC95_LI": 5485.322983716,
+      "IC95_LS": 5860.2013621887,
+      "intervalo_confianza": "BCa [5485.32; 5860.2]; percentil [5481.53; 5853.92]; EE boot 95.53",
+      "robustez": "Moderadamente sensible (conclusión conservada en 5/5 escenarios; Winsor P1–P99: -11,19 %).",
+      "observaciones_influyentes": "ID 28717 (-0.30 EE), ID 12331 (-0.17 EE), ID 28004 (-0.17 EE)",
+      "limitaciones": "Supone clientes independientes; sin evidencia de muestreo probabilístico; la media es sensible a la cola derecha.",
+      "recomendaciones_S3": "Usar mediana/IQR para describir; transformar log(1+x) si el modelo lo requiere.",
+      "trazabilidad_S1": "§4 (intervalos.csv)",
+      "trazabilidad_S2": "§2.2, §6.2, §6.3"
+    },
+    {
+      "identificador": "H05",
+      "variable_relacion": "Proporción incumplimiento",
+      "resultado_S1": 0.2212,
+      "IC_S1": "[0.216503; 0.225897] (Wald)",
+      "metodo_validacion": "Bootstrap no paramétrico (B = 10.000): percentil y BCa; jackknife",
+      "resultado_S2": 0.2212,
+      "IC95_LI": 0.2165333333,
+      "IC95_LS": 0.2258333333,
+      "intervalo_confianza": "BCa [0.216533; 0.225833]; percentil [0.216533; 0.225834]; EE boot 0.00237",
+      "robustez": "Robusto (conclusión conservada en 3/3 escenarios; sin cambios materiales).",
+      "observaciones_influyentes": "Influencia homogénea (6,636 clientes con la misma influencia máxima)",
+      "limitaciones": "Tasa de una sola cohorte (sep.–oct. 2005); no se extrapola a otros periodos.",
+      "recomendaciones_S3": "Tasa base 22,12 %: comparar clasificadores con PR-AUC y calibración; estratificar la partición.",
+      "trazabilidad_S1": "§4 (intervalos.csv)",
+      "trazabilidad_S2": "§2.2, §6.2, §6.3"
+    },
+    {
+      "identificador": "H06",
+      "variable_relacion": "Límite medio: incumple vs no incumple (Welch)",
+      "resultado_S1": -47990.0696547725,
+      "IC_S1": "[-51239; -44741] (Welch); t = -28.9516; p = 3.364e-178",
+      "metodo_validacion": "Permutación del t estudentizado (B = 10.000); bootstrap de la diferencia y de d; pruebas log, Yuen y Mann–Whitney",
+      "resultado_S2": -47990.0696547725,
+      "IC95_LI": -51272.8790376053,
+      "IC95_LS": -44777.196978786,
+      "intervalo_confianza": "Bootstrap percentil [-51273; -44777]; p_perm = 0.000100; d = -0.374 [-0.400; -0.349]",
+      "robustez": "Robusto (conclusión conservada en 8/8 escenarios; sin cambios materiales).",
+      "observaciones_influyentes": "ID 13884 (-0.08 EE), ID 26922 (-0.08 EE), ID 3403 (-0.08 EE)",
+      "limitaciones": "Asociación; la permutación con varianzas distintas es asintóticamente válida (estadístico estudentizado).",
+      "recomendaciones_S3": "Incluir LIMIT_BAL (o su logaritmo) en el modelo; no usarlo como regla única (AUC univariado = 0.618).",
+      "trazabilidad_S1": "§5.1",
+      "trazabilidad_S2": "§3, §6.2.4, §6.3"
+    },
+    {
+      "identificador": "H07",
+      "variable_relacion": "Atraso sep. (PAY_0 ≥ 1) × incumplimiento (χ², RR)",
+      "resultado_S1": 3.6354856086,
+      "IC_S1": "χ² = 4065.30; p ≈ 10^-885; V = 0.3681",
+      "metodo_validacion": "Permutación (B = 10.000); bootstrap del RR y de V; escenarios de codificación PAY",
+      "resultado_S2": 3.6354856086,
+      "IC95_LI": 3.4933670888,
+      "IC95_LS": 3.7841187419,
+      "intervalo_confianza": "RR bootstrap [3.493; 3.784]; V [0.3557; 0.3804]; p_perm = 0.000100",
+      "robustez": "Sensible (conclusión conservada en 5/5 escenarios; Umbral PAY_0 ≥ 2: +15,29 %; Sin código PAY_0 = 1: +38,29 %). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "No aplica (tabla de conteos)",
+      "limitaciones": "Significado del código PAY = 1 incierto; asociación, no causalidad.",
+      "recomendaciones_S3": "Usar PAY_0 como ordinal o por gravedad (≤0, 1, ≥2); validar el código 1.",
+      "trazabilidad_S1": "§5.2, §5.3",
+      "trazabilidad_S2": "§3, §6.4"
+    },
+    {
+      "identificador": "H08",
+      "variable_relacion": "Pearson: BILL_AMT1 – BILL_AMT2",
+      "resultado_S1": 0.9514836728,
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Bootstrap emparejado (B = 10.000); IC de Fisher; jackknife",
+      "resultado_S2": 0.9514836728,
+      "IC95_LI": 0.94616889,
+      "IC95_LS": 0.9564668759,
+      "intervalo_confianza": "Percentil [0.9462; 0.9565]; Fisher [0.9504; 0.9525]; BCa [0.9458; 0.9561]",
+      "robustez": "Robusto (conclusión conservada en 5/5 escenarios; sin cambios materiales).",
+      "observaciones_influyentes": "ID 12331 (+0.29 EE), ID 18968 (+0.25 EE), ID 28351 (+0.22 EE)",
+      "limitaciones": "Facturas consecutivas casi redundantes.",
+      "recomendaciones_S3": "Evaluar colinealidad (VIF) o resumir facturas; no eliminar por correlación.",
+      "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
+      "trazabilidad_S2": "§4, §6.4"
+    },
+    {
+      "identificador": "H09",
+      "variable_relacion": "Pearson (phi): atraso_sep – incumplimiento",
+      "resultado_S1": 0.3681169959,
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Bootstrap emparejado (B = 10.000); IC de Fisher; jackknife",
+      "resultado_S2": 0.3681169959,
+      "IC95_LI": 0.3556850674,
+      "IC95_LS": 0.3803875053,
+      "intervalo_confianza": "Percentil [0.3557; 0.3804]; Fisher [0.3583; 0.3779]; BCa [0.3557; 0.3804]",
+      "robustez": "Moderadamente sensible (conclusión conservada en 3/3 escenarios; Sin facturas negativas: +5,03 %; Umbral PAY_0 ≥ 2: +5,96 %). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "Influencia homogénea (3,429 clientes con la misma influencia máxima)",
+      "limitaciones": "Asociación, no causalidad.",
+      "recomendaciones_S3": "Mantener como señal principal.",
+      "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
+      "trazabilidad_S2": "§4, §6.4"
+    },
+    {
+      "identificador": "H10",
+      "variable_relacion": "Pearson: LIMIT_BAL – incumplimiento",
+      "resultado_S1": -0.1535198764,
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Bootstrap emparejado (B = 10.000); IC de Fisher; jackknife",
+      "resultado_S2": -0.1535198764,
+      "IC95_LI": -0.1638308362,
+      "IC95_LS": -0.143168058,
+      "intervalo_confianza": "Percentil [-0.1638; -0.1432]; Fisher [-0.1645; -0.1425]; BCa [-0.1636; -0.1430]",
+      "robustez": "Moderadamente sensible (conclusión conservada en 5/5 escenarios; Spearman: -10,47 %). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "ID 13884 (-0.06 EE), ID 26922 (-0.06 EE), ID 3403 (-0.06 EE)",
+      "limitaciones": "Señal débil en forma aislada.",
+      "recomendaciones_S3": "Evaluar aporte incremental en modelo multivariable.",
+      "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
+      "trazabilidad_S2": "§4, §6.4"
+    },
+    {
+      "identificador": "H11",
+      "variable_relacion": "Pearson: PAY_AMT1 – incumplimiento",
+      "resultado_S1": -0.0729294878,
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Bootstrap emparejado (B = 10.000); IC de Fisher; jackknife",
+      "resultado_S2": -0.0729294878,
+      "IC95_LI": -0.0820702149,
+      "IC95_LS": -0.0643174931,
+      "intervalo_confianza": "Percentil [-0.0821; -0.0643]; Fisher [-0.0842; -0.0617]; BCa [-0.0808; -0.0628]",
+      "robustez": "Sensible (conclusión conservada en 3/5 escenarios; Spearman: -120,07 %; Winsor P1–P99: -42,08 %; Sin las 10 observaciones más influyentes: -15,40 %).",
+      "observaciones_influyentes": "ID 28717 (-0.56 EE), ID 6774 (-0.32 EE), ID 27102 (-0.25 EE)",
+      "limitaciones": "Dominada por la cola de pagos altos: el r de Pearson subestima la asociación monótona.",
+      "recomendaciones_S3": "No usar el r de Pearson como medida de asociación; usar log(1+pago) o razón pago/factura y reportar Spearman.",
+      "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
+      "trazabilidad_S2": "§4, §6.4"
+    },
+    {
+      "identificador": "H12",
+      "variable_relacion": "Spearman: AGE – incumplimiento",
+      "resultado_S1": 0.0051488635,
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Bootstrap emparejado (B = 10.000); IC de Fisher; jackknife",
+      "resultado_S2": 0.0051488635,
+      "IC95_LI": -0.0065341164,
+      "IC95_LS": 0.0166529874,
+      "intervalo_confianza": "Percentil [-0.0065; 0.0167]; Fisher [-0.0065; 0.0168]",
+      "robustez": "Moderadamente sensible (conclusión conservada en 4/4 escenarios; Pearson: +1,47 EE). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "No aplica",
+      "limitaciones": "Relación posiblemente no monótona.",
+      "recomendaciones_S3": "Explorar tramos de edad o splines; no descartar por r ≈ 0.",
+      "trazabilidad_S1": "§3.1 (pearson.csv, spearman.csv)",
+      "trazabilidad_S2": "§4, §6.4"
+    },
+    {
+      "identificador": "H13",
+      "variable_relacion": "Seguimiento focalizado PAY_0 ≥ 1 frente a aleatorio (C = 6.818)",
+      "resultado_S1": "51,67 % de los incumplimientos en el 22,73 % de la cartera (S1 §5.2)",
+      "IC_S1": "No aplica",
+      "metodo_validacion": "Monte Carlo (20.000 carteras; binomial + hipergeométrica); incertidumbre de parámetros",
+      "resultado_S2": 1920.77625,
+      "IC95_LI": 1834.0,
+      "IC95_LS": 2009.0,
+      "intervalo_confianza": "Intervalo de simulación 95 % de G: [1834; 2009]; con incertidumbre de parámetros [1809; 2031] (no es IC)",
+      "robustez": "Sensible (conclusión conservada en 9/9 escenarios; PAY_0 ≥ 2 (C = 3.130): lift: +38,23 %; Señal de agosto PAY_2 ≥ 2 (C = 4.410): lift: +11,39 %). Los cambios materiales refuerzan el hallazgo.",
+      "observaciones_influyentes": "No aplica",
+      "limitaciones": "Identificación, no prevención: no hay datos de intervención ni costos; supone independencia y estabilidad temporal.",
+      "recomendaciones_S3": "Usar la regla escalonada por gravedad como línea base; comparar un modelo con precisión@C y cobertura@C.",
+      "trazabilidad_S1": "§5.2, §6.1",
+      "trazabilidad_S2": "§5.3–§5.6"
+    },
+    {
+      "identificador": "H14",
+      "variable_relacion": "Focalización PAY_0 ≥ 2 frente a PAY_0 ≥ 1 a igual capacidad",
+      "resultado_S1": "RR 4.191 frente a 3.635 (S1 §5.3)",
+      "IC_S1": "No reportado en S1",
+      "metodo_validacion": "Monte Carlo de tres grupos (C = 25 a 15.000)",
+      "resultado_S2": 0.6954395048,
+      "IC95_LI": 0.6795527157,
+      "IC95_LS": 0.7111821086,
+      "intervalo_confianza": "Precisión de B2 con C = 3.130 (intervalo de simulación, no IC)",
+      "robustez": "P(B2 > B1) con C = 3.130: 1,0000 (20.000 carteras); con C ≥ 6.818 la regla escalonada equivale a B1",
+      "observaciones_influyentes": "No aplica",
+      "limitaciones": "Homogeneidad dentro de cada grupo de gravedad.",
+      "recomendaciones_S3": "Con capacidad menor que el grupo con atraso, priorizar PAY_0 ≥ 2.",
+      "trazabilidad_S1": "§3.4, §5.3",
+      "trazabilidad_S2": "§5.5"
+    }
+  ],
+  "matriz_robustez_resumen": [
+    {
+      "id": "H01",
+      "Robusto": 4,
+      "Moderadamente sensible": 1,
+      "Sensible": 0
+    },
+    {
+      "id": "H02",
+      "Robusto": 3,
+      "Moderadamente sensible": 0,
+      "Sensible": 0
+    },
+    {
+      "id": "H03",
+      "Robusto": 4,
+      "Moderadamente sensible": 1,
+      "Sensible": 0
+    },
+    {
+      "id": "H04",
+      "Robusto": 4,
+      "Moderadamente sensible": 1,
+      "Sensible": 0
+    },
+    {
+      "id": "H05",
+      "Robusto": 3,
+      "Moderadamente sensible": 0,
+      "Sensible": 0
+    },
+    {
+      "id": "H06",
+      "Robusto": 8,
+      "Moderadamente sensible": 0,
+      "Sensible": 0
+    },
+    {
+      "id": "H07",
+      "Robusto": 3,
+      "Moderadamente sensible": 1,
+      "Sensible": 1
+    },
+    {
+      "id": "H08",
+      "Robusto": 5,
+      "Moderadamente sensible": 0,
+      "Sensible": 0
+    },
+    {
+      "id": "H09",
+      "Robusto": 1,
+      "Moderadamente sensible": 2,
+      "Sensible": 0
+    },
+    {
+      "id": "H10",
+      "Robusto": 4,
+      "Moderadamente sensible": 1,
+      "Sensible": 0
+    },
+    {
+      "id": "H11",
+      "Robusto": 2,
+      "Moderadamente sensible": 1,
+      "Sensible": 2
+    },
+    {
+      "id": "H12",
+      "Robusto": 3,
+      "Moderadamente sensible": 1,
+      "Sensible": 0
+    },
+    {
+      "id": "H13",
+      "Robusto": 7,
+      "Moderadamente sensible": 1,
+      "Sensible": 1
+    }
+  ]
+}
