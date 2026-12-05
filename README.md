@@ -21,7 +21,7 @@ Análisis exploratorio e inferencial del dataset *Default of Credit Card Clients
 
 ```
 Proyecto_MCDI501/
-├── UCI_Credit_Card.csv                      ← única fuente de datos (no se modifica)
+├── UCI_Credit_Card.csv                      ← dataset original (ver sección «Datos»)
 ├── requirements.txt
 ├── S1/
 │   ├── Fase2_Riesgo_Crediticio_UCI_02.ipynb ← entregable S1
@@ -41,7 +41,7 @@ En `S1/anexos/README.md` se explica el origen de cada notebook de trabajo. Los n
 
 ## Datos
 
-`UCI_Credit_Card.csv` contiene 30.000 registros y 25 columnas, sin faltantes explícitos ni ID duplicados. Su SHA-256 es `a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1`, y el notebook lo imprime al cargarlo. La ficha de UCI (Yeh, 2009, https://doi.org/10.24432/C55S3H) se usa como referencia de procedencia; no se incorporan datos externos. El significado de cada variable, sus códigos y el tratamiento de los valores especiales están en [`S1/docs/diccionario_datos.md`](S1/docs/diccionario_datos.md).
+Es la única fuente de datos del proyecto: existe una sola copia, en la raíz, y ningún notebook la modifica. `UCI_Credit_Card.csv` contiene 30.000 registros y 25 columnas, sin faltantes explícitos ni ID duplicados. Su SHA-256 es `a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1`, y el notebook lo imprime al cargarlo. La ficha de UCI (Yeh, 2009, https://doi.org/10.24432/C55S3H) se usa como referencia de procedencia; no se incorporan datos externos. El significado de cada variable, sus códigos y el tratamiento de los valores especiales están en [`S1/docs/diccionario_datos.md`](S1/docs/diccionario_datos.md).
 
 ## Cómo ejecutar
 
@@ -80,7 +80,7 @@ python S2/docs/generar_informe.py --final
 
 ## Alcance
 
-- **S1:** 14 variables cuantitativas y 10 categóricas (incluida la objetivo); el ID se excluye de los análisis. Cuatro IC de medias y un IC de proporción. Dos contrastes (Welch y chi-cuadrado), con tamaños de efecto, supuestos y sensibilidad.
+- **S1:** de las 25 columnas del dataset, el ID se excluye de los análisis; las 24 restantes se clasifican en 14 cuantitativas (`LIMIT_BAL`, `AGE`, `BILL_AMT1`–`BILL_AMT6` y `PAY_AMT1`–`PAY_AMT6`) y 10 categóricas (`SEX`, `EDUCATION`, `MARRIAGE`, los seis estados de pago `PAY_0` y `PAY_2`–`PAY_6`, y la variable objetivo). Cuatro IC de medias y un IC de proporción. Dos contrastes (Welch y chi-cuadrado), con tamaños de efecto, supuestos y sensibilidad.
 - **S2:** 10.000 remuestras bootstrap, 10.000 permutaciones y 20.000 iteraciones Monte Carlo. Todo tratamiento alternativo de los datos (winsorización, exclusiones, umbrales) se evalúa como escenario, sin modificar la base.
 - Las inferencias suponen independencia y representatividad. No implican causalidad ni se generalizan a otros países o períodos. La simulación de S2 mide la capacidad de identificar incumplimientos, no el efecto de un seguimiento.
 
