@@ -54,15 +54,18 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter.
-2. Abrir el notebook (`S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb` o `S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb`) y elegir el kernel de `.venv`.
+1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter. El archivo `.vscode/settings.json` deja `.venv` como intérprete del proyecto.
+2. Abrir el notebook (`S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb` o `S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb`) y, en **Select Kernel** (arriba a la derecha), elegir `.venv`. Si VS Code propone otro Python (por ejemplo, uno instalado con `uv`), el notebook falla porque ese intérprete no tiene las librerías.
 3. Ejecutar todo (**Run All**). Las salidas se regeneran en `S1/resultados_consolidado/` o en `S2/resultados/`.
 
-El notebook de S2 lee las tablas de S1 desde `S1/resultados_consolidado/`. Para ejecutarlo desde un kernel nuevo, sin abrir VS Code (alrededor de 2 minutos y 0,3 GB de memoria; semillas fijas, salidas idénticas en cada ejecución):
+El notebook de S2 lee las tablas de S1 desde `S1/resultados_consolidado/`. Para ejecutar los notebooks desde un kernel nuevo, sin abrir VS Code (S2 tarda alrededor de 1 minuto y usa 0,3 GB de memoria; semillas fijas, mismos resultados en cada ejecución):
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb
 ```
+
+En Windows con Control inteligente de aplicaciones (Smart App Control) activo, conviene usar `python -m nbconvert` en lugar de `jupyter nbconvert`: Windows puede bloquear los ejecutables `jupyter-*.exe` del entorno (error `WinError 4551`).
 
 Los informes PDF se regeneran desde la raíz con:
 

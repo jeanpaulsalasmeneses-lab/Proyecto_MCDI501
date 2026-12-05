@@ -3,7 +3,7 @@
   "commit_S1": "6624c15ba343412b701d0d6221c23ec44b494a48",
   "sha256_dataset_LF": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
   "versiones": {
-    "python": "3.13.18",
+    "python": "3.13.14",
     "numpy": "2.5.5",
     "pandas": "3.1.1",
     "scipy": "1.18.1",
