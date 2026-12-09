@@ -44,10 +44,10 @@ Bajo H0 las etiquetas de incumplimiento son intercambiables entre clientes, así
 
 Tabla: Contrastes de S1 y su validación por permutación (B = 10.000). Los p menores que 0,001 se informan como < 0,001.
 
-| Contraste | Estadístico S1 | p S1 | p permutación | Efecto (IC 95 % bootstrap) |
+| Contraste | Estadístico S1 | p paramétrico (S1) | p permutación | Efecto (IC 95 % bootstrap) |
 |---|---|---|---|---|
-| Límite según incumplimiento (Welch) | *t* = −28,95 | < 0,001 | 0,0001 (b = 0) | Δ = −47.990 NT$ [−51.273; −44.777]; *d* = −0,374 [−0,400; −0,349] |
-| Atraso sep. × incumplimiento (χ²) | χ² = 4.065,3 | < 0,001 | 0,0001 (b = 0) | RR = 3,64 [3,49; 3,78]; V = 0,368 [0,356; 0,380] |
+| Límite según incumplimiento (Welch) | *t* = −28,95 | < 0,001 | 0,0001 | Δ = −47.990 NT$ [−51.273; −44.777]; *d* = −0,374 [−0,400; −0,349] |
+| Atraso sep. × incumplimiento (χ²) | χ² = 4.065,3 | < 0,001 | 0,0001 | RR = 3,64 [3,49; 3,78]; V = 0,368 [0,356; 0,380] |
 
 Ninguna permutación alcanzó el estadístico observado: el mayor |*t*| permutado fue 4,07 y el mayor χ² permutado, 16,63. Con 95 % de confianza el valor p verdadero es menor que 0,0003, de modo que ambas decisiones de S1 se mantienen con α = 0,05 y con Bonferroni (α = 0,025). Las distribuciones nulas simuladas coinciden con las teóricas: el *t* tiene varianza 0,994, el χ² tiene media 1,012 y varianza 2,038, y la tasa de rechazo al 5 % es 5,15 % y 5,02 %. Las referencias asintóticas de S1 están bien calibradas para n = 30.000. Con este tamaño muestral la significación no informa relevancia; la dan los efectos: un efecto pequeño a moderado del límite (*d* = −0,374; Cohen, 1988) y un riesgo 3,6 veces mayor con atraso, ambos con IC estrechos y alejados del valor nulo. Ninguno de los dos contrastes controla confusores ni demuestra causalidad.
 
