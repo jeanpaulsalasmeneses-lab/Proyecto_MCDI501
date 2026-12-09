@@ -15,7 +15,7 @@ Análisis exploratorio e inferencial del dataset *Default of Credit Card Clients
 | S2 (Fase 3) | [`S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb`](S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb) | Validación computacional de S1: bootstrap percentil y BCa, permutación, estabilidad de correlaciones, Monte Carlo, robustez y resultados para S3. |
 | S2 | `S2/resultados/` | Tablas CSV, figuras PNG y distribuciones simuladas (`distribuciones.npz`) que genera el notebook de S2. |
 | S2 | [`S2/resultados_validados_S2.csv`](S2/resultados_validados_S2.csv) y [`S2/parametros_validados.json`](S2/parametros_validados.json) | Hallazgos de S1 validados (H01–H14), con método, IC, robustez, observaciones influyentes, limitaciones, recomendaciones para S3 y trazabilidad. |
-| S2 | [`S2/docs/mcdi501_s2_grupo7.pdf`](S2/docs/mcdi501_s2_grupo7.pdf) | Informe técnico de S2, de máximo 7 páginas con portada (texto en `S2/docs/informe_sumativa2.md`, generado con `S2/docs/generar_informe.py`). |
+| S2 | [`S2/docs/mcdi501_s2_grupo7.pdf`](S2/docs/mcdi501_s2_grupo7.pdf) | Informe técnico de S2, de máximo 7 páginas de cuerpo, sin contar portada ni bibliografía (texto en `S2/docs/informe_sumativa2.md`, generado con `S2/docs/generar_informe.py`). |
 
 ## Estructura
 
@@ -54,7 +54,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter. El archivo `.vscode/settings.json` deja `.venv` como intérprete del proyecto.
+1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter. El archivo `.vscode/settings.json` deja `.venv` como intérprete del proyecto en Windows (`.venv\Scripts\python.exe`). En Linux y macOS esa ruta no existe: VS Code la ignora y basta elegir `.venv/bin/python` en el paso siguiente.
 2. Abrir el notebook (`S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb` o `S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb`) y, en **Select Kernel** (arriba a la derecha), elegir `.venv`. Si VS Code propone otro Python (por ejemplo, uno instalado con `uv`), el notebook falla porque ese intérprete no tiene las librerías.
 3. Ejecutar todo (**Run All**). Las salidas se regeneran en `S1/resultados_consolidado/` o en `S2/resultados/`.
 
