@@ -53,7 +53,7 @@ PORTADA = {
                    "y Pavel Chávez San Martín (Grupo 7)",
     "Dataset": "Default of Credit Card Clients (UCI, Taiwán, 2005)",
     "Docente": "Dr. Jean Paul Maidana González",
-    "Fecha": "04/12/2026",
+    "Fecha": "09/12/2026",
     "Repositorio GitHub": s1.REPO,
 }
 
