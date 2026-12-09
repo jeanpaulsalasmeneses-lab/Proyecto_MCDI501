@@ -14,8 +14,9 @@ Uso, desde la raíz del repositorio (mismas dependencias que el informe de S1):
   las rutas y el límite de páginas. No se genera página de índice, para respetar el máximo.
 - Las rutas de las figuras del Markdown son relativas a la raíz del repositorio
   (S2/resultados/figuras/...), es decir, son las que genera el notebook de S2.
-- Se detiene con --final si quedan marcadores [[PENDIENTE: ...]] y avisa si el PDF supera
-  las 7 páginas (portada incluida).
+- Se detiene con --final si quedan marcadores [[PENDIENTE: ...]] y avisa si el cuerpo supera
+  las 7 páginas. Según la sesión del 01/12, no cuentan la portada, el índice ni la bibliografía:
+  el cuerpo va desde la página 2 hasta la última página con texto anterior a las referencias.
 
 Salida: S2/docs/mcdi501_s2_grupo7.pdf
 """
@@ -40,12 +41,13 @@ from reportlab.lib.pagesizes import A4                # noqa: E402
 from reportlab.lib.styles import ParagraphStyle       # noqa: E402
 from reportlab.lib.units import cm                    # noqa: E402
 from reportlab.lib.utils import ImageReader           # noqa: E402
-from reportlab.platypus import (Frame, Image, NextPageTemplate, PageBreak, PageTemplate,  # noqa: E402
-                                Paragraph, Spacer, Table, TableStyle)
+from reportlab.platypus.doctemplate import ActionFlowable, LCActionFlowable  # noqa: E402
+from reportlab.platypus import (CondPageBreak, Frame, Image, NextPageTemplate, PageBreak,  # noqa: E402
+                                PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 FUENTE_MD = AQUI / "informe_sumativa2.md"
 SALIDA = AQUI / "mcdi501_s2_grupo7.pdf"
-MAX_PAGINAS = 7
+MAX_PAGINAS = 7   # páginas de cuerpo (sin portada, índice ni bibliografía)
 
 PORTADA = {
     "Título del proyecto": "Señales de riesgo de incumplimiento en clientes de tarjetas de crédito",
@@ -94,7 +96,7 @@ def portada(est):
 def recuadro_evaluacion(est):
     # Solo datos que constan en el repositorio y en la rúbrica; no se declara ponderación.
     texto = ("<b>Fase del proyecto:</b> Fase 3: validación computacional de los resultados de S1<br/>"
-             "<b>Entregables:</b> Informe PDF (máx. 7 págs., portada incluida) · Notebook "
+             "<b>Entregables:</b> Informe PDF (máx. 7 págs. de cuerpo) · Notebook "
              "<font name=\"Mono\" size=\"9\">S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb</font> · "
              "Resultados validados para S3 · Repositorio GitHub<br/>"
              "<b>Criterios:</b> bootstrap (18) · permutación (15) · correlaciones (6) · "
@@ -112,6 +114,20 @@ def recuadro_evaluacion(est):
     return [caja, Spacer(1, 0.3 * cm)]
 
 
+class InformeS2(s1.Informe):
+    """Registra la última página con contenido de cuerpo (antes de las referencias)."""
+    en_referencias = False
+    ultima_pagina_cuerpo = 1
+
+    def afterFlowable(self, f):
+        super().afterFlowable(f)
+        if isinstance(f, Paragraph) and f.style.name == "h1" and "Referencias" in f.getPlainText():
+            self.en_referencias = True
+        elif not self.en_referencias and not isinstance(
+                f, (Spacer, CondPageBreak, PageBreak, ActionFlowable, LCActionFlowable)):
+            self.ultima_pagina_cuerpo = self.page
+
+
 def main():
     final = "--final" in sys.argv
     s1.registrar_fuentes()
@@ -124,7 +140,7 @@ def main():
         assert not pendientes, f"Quedan {len(pendientes)} pendientes: no se genera la versión final."
     s1.verificar_glifos(md + "".join(PORTADA.values()))
 
-    doc = s1.Informe(str(SALIDA), pagesize=A4, leftMargin=s1.MARGEN, rightMargin=s1.MARGEN,
+    doc = InformeS2(str(SALIDA), pagesize=A4, leftMargin=s1.MARGEN, rightMargin=s1.MARGEN,
                      topMargin=s1.MARGEN, bottomMargin=s1.MARGEN,
                      title="Sumativa 2 · Validación computacional · Grupo 7",
                      author="Grupo 7 · MCDI501", subject="MCDI501 · Evaluación Sumativa 2")
@@ -136,10 +152,11 @@ def main():
     doc.build(historia)
 
     paginas = doc.page
+    cuerpo = doc.ultima_pagina_cuerpo - 1   # sin la portada ni las páginas solo de referencias
     print(f"{'FINAL' if final else 'BORRADOR'} {SALIDA.relative_to(RAIZ_REPO)} · {paginas} páginas "
-          f"(portada incluida) · {len(pendientes)} pendientes")
-    if paginas > MAX_PAGINAS:
-        print(f"AVISO: supera las {MAX_PAGINAS} páginas del máximo.")
+          f"en total · {cuerpo} de cuerpo · {len(pendientes)} pendientes")
+    if cuerpo > MAX_PAGINAS:
+        print(f"AVISO: el cuerpo supera las {MAX_PAGINAS} páginas del máximo.")
         sys.exit(1)
 
 
