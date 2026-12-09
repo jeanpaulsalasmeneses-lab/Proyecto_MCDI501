@@ -1,0 +1,5 @@
+prueba,estadistico,log10_p,efecto,rechaza_0025
+Welch (S1),-28.951587933509845,-177.47313107130938,"Δ medias = -47.990 NT$; d = -0,374",True
+Welch sobre log(límite),-29.4595088040601,-182.40466357513625,"razón de medias geométricas = 0,675",True
+Yuen (medias recortadas 20 %),-30.02510899615401,-187.24924181336456,Δ medias recortadas = -52.699 NT$,True
+Mann–Whitney,59257217.5,-188.91166946825592,"P(X₁ > X₀) + ½P(=) = 0,3822",True
