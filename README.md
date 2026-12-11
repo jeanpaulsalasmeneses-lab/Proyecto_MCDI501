@@ -1,6 +1,6 @@
 # MCDI501 · Grupo 7 · Riesgo de incumplimiento en tarjetas de crédito
 
-Análisis exploratorio e inferencial del dataset *Default of Credit Card Clients* (Taiwán, 2005; 30.000 clientes; montos en NT$) para el curso MCDI501 Estadística Computacional para la Toma de Decisiones (UNAB).
+Análisis exploratorio, inferencial y predictivo del dataset *Default of Credit Card Clients* (Taiwán, 2005; 30.000 clientes; montos en NT$) para el curso MCDI501 Estadística Computacional para la Toma de Decisiones (UNAB).
 
 **Equipo:** Jairo Barraza, Javier Huamani, Jean Paul Salas y Pavel Chávez.
 **Docente:** Dr. Jean Paul Maidana González.
@@ -16,6 +16,7 @@ Análisis exploratorio e inferencial del dataset *Default of Credit Card Clients
 | S2 | `S2/resultados/` | Tablas CSV, figuras PNG y distribuciones simuladas (`distribuciones.npz`) que genera el notebook de S2. |
 | S2 | [`S2/resultados_validados_S2.csv`](S2/resultados_validados_S2.csv) y [`S2/parametros_validados.json`](S2/parametros_validados.json) | Hallazgos de S1 validados (H01–H14), con método, IC, robustez, observaciones influyentes, limitaciones, recomendaciones para S3 y trazabilidad. |
 | S2 | [`S2/docs/mcdi501_s2_grupo7.pdf`](S2/docs/mcdi501_s2_grupo7.pdf) | Informe técnico de S2, de máximo 7 páginas de cuerpo, sin contar portada ni bibliografía (texto en `S2/docs/informe_sumativa2.md`, generado con `S2/docs/generar_informe.py`). |
+| Formativa 2 (Fase 3) | [`Formativa2/Fase3_Riesgo_Crediticio_UCI_Formativa2_01.ipynb`](Formativa2/Fase3_Riesgo_Crediticio_UCI_Formativa2_01.ipynb) | Práctica guiada de regresión logística: trazabilidad con S1 y S2, partición estratificada 70/30, estandarización sin fuga, coeficientes y odds ratios, VIF, matriz de confusión, métricas, ROC/AUC y umbral elegido por validación cruzada. Entregable único: no genera archivos. |
 
 ## Estructura
 
@@ -29,12 +30,14 @@ Proyecto_MCDI501/
 │   ├── docs/diccionario_datos.md            ← diccionario de datos del equipo
 │   ├── docs/entregas/sumativa1/             ← informe S1 y su generador
 │   └── anexos/                              ← versiones de trabajo integradas en el consolidado
-└── S2/
-    ├── Fase3_Riesgo_Crediticio_UCI_01.ipynb ← entregable S2
-    ├── resultados/                          ← salidas de S2 (tablas y figuras/)
-    ├── resultados_validados_S2.csv          ← insumo para S3
-    ├── parametros_validados.json            ← insumo para S3 (legible por código)
-    └── docs/                                ← informe S2 y su generador
+├── S2/
+│   ├── Fase3_Riesgo_Crediticio_UCI_01.ipynb ← entregable S2
+│   ├── resultados/                          ← salidas de S2 (tablas y figuras/)
+│   ├── resultados_validados_S2.csv          ← insumo para S3
+│   ├── parametros_validados.json            ← insumo para S3 (legible por código)
+│   └── docs/                                ← informe S2 y su generador
+└── Formativa2/
+    └── Fase3_Riesgo_Crediticio_UCI_Formativa2_01.ipynb ← práctica de regresión logística (lee S1 y S2)
 ```
 
 En `S1/anexos/README.md` se explica el origen de cada notebook de trabajo. Los notebooks ubican la raíz del repositorio buscando `UCI_Credit_Card.csv`, por lo que funcionan abiertos desde la raíz o desde su propia carpeta.
@@ -55,8 +58,8 @@ python -m pip install -r requirements.txt
 ```
 
 1. Abrir la carpeta del repositorio en VS Code, con las extensiones Python y Jupyter. El archivo `.vscode/settings.json` deja `.venv` como intérprete del proyecto en Windows (`.venv\Scripts\python.exe`). En Linux y macOS esa ruta no existe: VS Code la ignora y basta elegir `.venv/bin/python` en el paso siguiente.
-2. Abrir el notebook (`S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb` o `S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb`) y, en **Select Kernel** (arriba a la derecha), elegir `.venv`. Si VS Code propone otro Python (por ejemplo, uno instalado con `uv`), el notebook falla porque ese intérprete no tiene las librerías.
-3. Ejecutar todo (**Run All**). Las salidas se regeneran en `S1/resultados_consolidado/` o en `S2/resultados/`.
+2. Abrir el notebook (`S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb`, `S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb` o `Formativa2/Fase3_Riesgo_Crediticio_UCI_Formativa2_01.ipynb`) y, en **Select Kernel** (arriba a la derecha), elegir `.venv`. Si VS Code propone otro Python (por ejemplo, uno instalado con `uv`), el notebook falla porque ese intérprete no tiene las librerías.
+3. Ejecutar todo (**Run All**). Las salidas se regeneran en `S1/resultados_consolidado/` o en `S2/resultados/`; el notebook de la Formativa 2 no escribe archivos y deja tablas y figuras en sus salidas.
 
 El notebook de S2 lee las tablas de S1 desde `S1/resultados_consolidado/`. Para ejecutar los notebooks desde un kernel nuevo, sin abrir VS Code (S2 tarda alrededor de 1 minuto y usa 0,3 GB de memoria; semillas fijas, mismos resultados en cada ejecución):
 
@@ -64,6 +67,12 @@ El notebook de S2 lee las tablas de S1 desde `S1/resultados_consolidado/`. Para 
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S1/Fase2_Riesgo_Crediticio_UCI_02.ipynb
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S2/Fase3_Riesgo_Crediticio_UCI_01.ipynb
 ```
+
+```bash
+python -m nbconvert --to notebook --execute --inplace Formativa2/Fase3_Riesgo_Crediticio_UCI_Formativa2_01.ipynb
+```
+
+El notebook de la Formativa 2 lee `S1/resultados_consolidado/`, `S2/resultados/`, `S2/resultados_validados_S2.csv` y `S2/parametros_validados.json`, verifica sus huellas y tarda unos 10 segundos.
 
 En Windows con Control inteligente de aplicaciones (Smart App Control) activo, conviene usar `python -m nbconvert` en lugar de `jupyter nbconvert`: Windows puede bloquear los ejecutables `jupyter-*.exe` del entorno (error `WinError 4551`).
 
@@ -85,11 +94,12 @@ python S2/docs/generar_informe.py --final
 
 - **S1:** de las 25 columnas del dataset, el ID se excluye de los análisis; las 24 restantes se clasifican en 14 cuantitativas (`LIMIT_BAL`, `AGE`, `BILL_AMT1`–`BILL_AMT6` y `PAY_AMT1`–`PAY_AMT6`) y 10 categóricas (`SEX`, `EDUCATION`, `MARRIAGE`, los seis estados de pago `PAY_0` y `PAY_2`–`PAY_6`, y la variable objetivo). Cuatro IC de medias y un IC de proporción. Dos contrastes (Welch y chi-cuadrado), con tamaños de efecto, supuestos y sensibilidad.
 - **S2:** 10.000 remuestras bootstrap, 10.000 permutaciones y 20.000 iteraciones Monte Carlo. Todo tratamiento alternativo de los datos (winsorización, exclusiones, umbrales) se evalúa como escenario, sin modificar la base.
+- **Formativa 2:** regresión logística (statsmodels) con cinco términos elegidos con la evidencia de S1 y S2 (PAY_0 = 1, PAY_0 ≥ 2, PAY_2 ≥ 2, log del límite y log(1 + pago de septiembre)); escalado y umbral estimados solo con entrenamiento. Como S1 y S2 usaron toda la base, la prueba es una evaluación interna, no una validación externa.
 - Las inferencias suponen independencia y representatividad. No implican causalidad ni se generalizan a otros países o períodos. La simulación de S2 mide la capacidad de identificar incumplimientos, no el efecto de un seguimiento.
 
 ## Uso de inteligencia artificial
 
-En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. Las declaraciones completas están en la sección 6.2 del notebook de S1, la sección 9.2 del notebook de S2 y en cada informe.
+En cumplimiento de las normas de integridad académica de la UNAB, el equipo declara que usó herramientas de IA generativa como apoyo, entre ellas Claude (Anthropic): escritura y depuración de código, revisión de la reproducibilidad, organización del repositorio y redacción. Las herramientas no aportaron datos. El equipo revisó y validó todos los resultados y asume la responsabilidad por el contenido. Las declaraciones completas están en la sección 6.2 del notebook de S1, la sección 9.2 del notebook de S2, la sección 7.1 del notebook de la Formativa 2 y en cada informe.
 
 ## Flujo de trabajo
 
