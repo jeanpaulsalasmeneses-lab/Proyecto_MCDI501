@@ -1,0 +1,14 @@
+predictor,VIF,lectura
+pay0_1,1.34,escasa
+pay0_2mas,1.33,escasa
+pay3_2mas,1.52,escasa
+z_log_pago1,1.492,escasa
+z_log_limite,1.212,escasa
+edu_univ,1.351,escasa
+edu_secund,1.408,escasa
+edu_otros,1.033,escasa
+z_edad,1.379,escasa
+mujer,1.029,escasa
+civil_soltero,1.329,escasa
+civil_otros,1.024,escasa
+z_log_pago2,1.418,escasa

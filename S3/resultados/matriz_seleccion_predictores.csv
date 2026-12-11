@@ -1,0 +1,12 @@
+Predictor,Resultado S1,Validación S2,Pertinencia,Riesgo de redundancia,Decisión
+PAY_0 = 1 y PAY_0 ≥ 2 (bloque),"RR 3,64 (≥ 1) y 4,19 (≥ 2) (S1 §5.2–§5.3)","Robusto; PAY_0 ≥ 2 mejora la focalización (S2 §5.5, §6.4)",Señal principal; estado reciente,Las dos indicadoras son excluyentes,Modelo 1; forzado en el modelo 3; candidato en el 2
+PAY_2 ≥ 2,"Tasa 56,0 % con PAY_2 ≥ 2 (S1 tasas_PAY_2.csv)",Señal de agosto conserva ventaja (S2 §5.6),Persistencia del atraso,"φ = 0,52 con PAY_0 ≥ 2 (entrenamiento)",Modelo 1; candidato
+PAY_3 ≥ 2,"Historial de atrasos (S1 §2.2.1, §3.4)",No validado individualmente,Persistencia de más largo plazo,"φ = 0,62 con PAY_2 ≥ 2",Candidato de los métodos 2 y 3
+log(LIMIT_BAL),"Welch t = −28,95 (S1 §5.1, grupos_welch.csv)","Robusto 8/8; d = −0,374 (S2)",Capacidad crediticia asignada,Baja,Modelo 1; candidato
+log(1 + PAY_AMT1),"ρ = −0,160 (S1 §3.1)",Sensible en escala original; usar log (S2 §4.2),Capacidad de pago reciente,Moderada con PAY_AMT2,Modelo 1; candidato
+log(1 + PAY_AMT2),"ρ = −0,151 (S1 §3.1)",No validado individualmente,Pago del mes previo,Moderada con PAY_AMT1,Candidato
+slog(BILL_AMT1),"r = −0,020 con Y; 0,951 con BILL_AMT2 (S1 §3.1.1)",Robusto (S2 §4),Saldo facturado,Alta con otras facturas: solo septiembre,Candidato
+Utilización BILL_AMT1 / LIMIT_BAL,Derivada de dos variables de S1,Recomendada como característica (F2 §6.2),Uso del cupo,Moderada con factura y límite,Candidato
+AGE,"ρ = 0,005 (S1 §3.1)",IC incluye 0; explorar no linealidad (S2 §4),Perfil del cliente,Baja,Candidato
+"SEX, EDUCATION, MARRIAGE","Diferencias pequeñas; 'Otros/no documentado' en educación: 7,1 % (S1 §3.2)",No validadas,Demográficas: riesgo de equidad,Baja,Candidatos (bloques) solo para métodos automáticos
+ID,Identificador (S1 §1.1),—,Ninguna,—,Excluido

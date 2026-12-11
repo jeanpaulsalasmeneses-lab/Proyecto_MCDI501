@@ -1,0 +1,4 @@
+modelo,bloques,parámetros,logL,AIC,BIC,pseudo R² McFadden,LR global,convergió,iteraciones,máx |β|,máx EE
+Modelo 1 (S1–S2),PAY_0 (gravedad) + PAY_2 ≥ 2 + log límite + log pago sep.,6,-9315.413,18642.8261,18690.5397,0.1605,3562.4184,True,6,2.212,0.0629
+Modelo 2 (stepwise),PAY_0 (gravedad) + PAY_3 ≥ 2 + log pago sep. + log límite + educación + edad + sexo + estado civil + log pago ago.,14,-9179.5851,18387.1701,18498.502,0.1728,3834.0744,True,7,2.1682,0.2442
+Modelo 3 (BIC),PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + edad + sexo + educación,11,-9191.1905,18404.381,18491.8561,0.1717,3810.8635,True,7,2.1553,0.2444

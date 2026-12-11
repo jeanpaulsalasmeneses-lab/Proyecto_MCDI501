@@ -1,0 +1,10 @@
+verificación,valor S1/S2,valor en la base,fuente,implicancia para S3
+Valores faltantes (NaN) en las 25 columnas,0,0,S1 calidad.csv,No hay faltantes: la base real no se imputa.
+Porcentaje máximo de faltantes por variable,0,0,S1 calidad.csv,Ninguna variable requiere tratamiento.
+ID repetidos / filas duplicadas exactas,0,0,S1 §1.2,Cada fila es un cliente.
+Perfiles repetidos sin ID (copias adicionales),35,35,S2 robustez.csv,Se conservan; sensibilidad con partición agrupada (§4.3).
+"Códigos PAY_0 −2, −1, 0 (sin atraso positivo)",23182,23182,S2 parametros_validados.json,"Códigos de estado, no faltantes; categoría de referencia."
+PAY_0 = 1 (significado incierto),3688,3688,S2 parametros_validados.json,Indicadora propia; no se imputa ni se elimina.
+Clientes con alguna factura negativa,1930,1930,S2 robustez.csv,Saldo a favor plausible: se conservan (signed log).
+PAY_AMT1 sobre la valla de Tukey,2745,2745,S2 valores_extremos.csv,"Extremos legítimos: log(1 + x), sin winsorizar."
+PAY_AMT1 igual a cero,—,5249,S3,Masa en cero: relevante para la imputación y la linealidad.

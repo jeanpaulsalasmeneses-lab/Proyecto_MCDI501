@@ -1,0 +1,4 @@
+variable,predictores,evidencia,en_modelo_logistico,R2,R2_ajustado
+PAY_AMT1 → log(1 + PAY_AMT1),"log_pago2, slog_factura2, log_limite, atraso_sep","ρ con BILL_AMT2 = 0,636, con PAY_AMT2 = 0,512 (S1 spearman.csv); el pago de septiembre corresponde a la factura de agosto (S1 §1.3)",Sí (en todos los modelos),0.5903463090441037,0.5902682611868126
+LIMIT_BAL → log(LIMIT_BAL),"edad, log_pago2, log_pago3, slog_factura1","ρ con PAY_AMT2 = 0,278, con AGE = 0,186 (S1)",Sí,0.06053399034956852,0.06035500182665343
+BILL_AMT1 → slog(BILL_AMT1),"slog_factura2, log_pago1, log_limite, atraso_sep","r con BILL_AMT2 = 0,951 (S1; robusta en S2 §4)",No (excluida en F2),0.5794181715665698,0.579338041663558
