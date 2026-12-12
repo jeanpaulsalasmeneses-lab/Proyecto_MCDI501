@@ -44,7 +44,7 @@
  "brier_te": 0.1389129819950164,
  "B_boot": 10000,
  "B_validas": 10000,
- "t_boot": 78.41132799299976,
+ "t_boot": 66.2044389680002,
  "boot_razon_min": 0.9861973316593411,
  "boot_razon_max": 1.049988913188434,
  "boot_n_robusto": 10,
@@ -285,15 +285,18 @@
   "scipy": "1.18.1",
   "matplotlib": "3.11.2",
   "statsmodels": "0.15.0",
-  "scikit-learn": "1.10.0"
+  "scikit-learn": "1.10.0",
+  "patsy": "1.0.3"
  },
+ "plataforma": "Linux 6.18.44-fc-v1523 (x86_64)",
+ "blas": "openblas 0.3.31.dev (SkylakeX, 4 hilos); openblas 0.3.34.237.2 (SkylakeX, 4 hilos)",
  "commits": {
   "S1 (cierre registrado por S2)": "6624c15ba343412b701d0d6221c23ec44b494a48",
   "S2 (último commit del notebook)": "823b6ca6c839c744e30bc524d460ea47f77bdcc5",
   "Formativa 2 (último commit del notebook)": "00381d28c0dd0ecb0f2069d8b1d622f5a0618126",
-  "S3 (HEAD al ejecutar)": "00381d28c0dd0ecb0f2069d8b1d622f5a0618126"
+  "S3 (HEAD al ejecutar)": "f56e4c0a1b7da937919f116335ef993feb0220f9"
  },
  "semilla": 5012026,
- "t_cv": 115.47567946300023,
- "t_jk": 95.7490616770001
+ "t_cv": 137.19560769500004,
+ "t_jk": 91.91229186399983
 }

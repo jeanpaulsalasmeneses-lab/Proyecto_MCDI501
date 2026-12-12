@@ -89,6 +89,8 @@ El notebook de S3 tarda unos 8 minutos (validación cruzada de los tres procedim
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb
 ```
 
+La primera celda de S3 compara las versiones del kernel activo con `requirements.txt` y avisa si alguna difiere. La celda 10.4 verifica las 93 cifras citadas en el texto: los conteos deben coincidir exactamente y las cifras continuas deben quedar dentro de su redondeo. Si esa celda falla y la primera mostró versiones distintas, hay que instalar `requirements.txt` en el kernel elegido antes de buscar otra causa.
+
 En Windows con Control inteligente de aplicaciones (Smart App Control) activo, conviene usar `python -m nbconvert` en lugar de `jupyter nbconvert`: Windows puede bloquear los ejecutables `jupyter-*.exe` del entorno (error `WinError 4551`).
 
 Los informes PDF se regeneran desde la raíz con:
