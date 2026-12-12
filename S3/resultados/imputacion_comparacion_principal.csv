@@ -1,0 +1,5 @@
+estrategia,n entrenamiento,faltantes,media,mediana,DE,asimetría,DE log(1+x),ρ con BILL_AMT2,r log(1+x) con slog(BILL_AMT2),r log(1+x) con Y,MAE (NT$),RMSE (NT$),MAE log,RMSE log,KS frente a original (log)
+Original,21000,0,5677.8582,2100.0,16659.5318,15.5019,3.2545,0.6361,0.6871,-0.167,,,,,0.0
+Eliminación,18847,0,5929.2971,2297.0,17267.0702,15.269,3.2062,0.6479,0.7124,-0.1643,,,,,0.0183
+Imputación simple,21000,0,5556.9001,2297.0,16395.0188,16.0755,3.0528,0.6177,0.6773,-0.1418,3074.5611,9649.4539,2.5535,4.0497,0.069
+Imputación por regresión,21000,0,5481.3268,2016.0,16432.7728,15.9775,3.134,0.6412,0.7167,-0.1713,2714.3437,9426.4179,1.9053,2.6409,0.0307

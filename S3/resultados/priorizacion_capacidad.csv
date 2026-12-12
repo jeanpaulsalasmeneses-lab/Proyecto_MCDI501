@@ -1,0 +1,7 @@
+capacidad,estrategia,incumplimientos identificados,precision en C,cobertura en C
+"C = 939 (PAY_0 ≥ 2: 3130 en S2 × 0,3)",Selección aleatoria (esperado),207.7277,0.2212,0.1043
+"C = 939 (PAY_0 ≥ 2: 3130 en S2 × 0,3)",Regla escalonada por atraso (S2),642.4135,0.6841,0.3227
+"C = 939 (PAY_0 ≥ 2: 3130 en S2 × 0,3)",Modelo final: top C por probabilidad,637.0,0.6784,0.3199
+"C = 2045 (PAY_0 ≥ 1: 6818 en S2 × 0,3)",Selección aleatoria (esperado),452.3994,0.2212,0.2272
+"C = 2045 (PAY_0 ≥ 1: 6818 en S2 × 0,3)",Regla escalonada por atraso (S2),1010.3579,0.4941,0.5075
+"C = 2045 (PAY_0 ≥ 1: 6818 en S2 × 0,3)",Modelo final: top C por probabilidad,1041.0,0.509,0.5229

@@ -1,0 +1,10 @@
+paso,accion,bloque,gl,p_LR,logL,k
+1,entra,PAY_0 (gravedad),2,0.0,-9492.71,3
+2,entra,PAY_3 ≥ 2,1,0.0,-9356.44,4
+3,entra,log pago sep.,1,0.0,-9284.57,5
+4,entra,log límite,1,0.0,-9227.9,6
+5,entra,educación,3,1e-07,-9210.23,9
+6,entra,edad,1,2.9e-07,-9197.06,10
+7,entra,sexo,1,0.00061077,-9191.19,11
+8,entra,estado civil,2,0.00039823,-9183.36,13
+9,entra,log pago ago.,1,0.00598803,-9179.59,14

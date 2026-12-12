@@ -1,0 +1,8 @@
+mecanismo,nivel,β z_log_pago1,β z_log_pago1,β z_log_pago1,β z_log_pago1,AUC-ROC (común),AUC-ROC (común),AUC-ROC (común),AUC-ROC (común),AUC-ROC (prueba completa original),AUC-ROC (prueba completa original),AUC-ROC (prueba completa original),AUC-ROC (prueba completa original),cobertura,cobertura,cobertura,cobertura
+,,Eliminación,Imputación por regresión,Imputación simple,Original,Eliminación,Imputación por regresión,Imputación simple,Original,Eliminación,Imputación por regresión,Imputación simple,Original,Eliminación,Imputación por regresión,Imputación simple,Original
+MAR,0.05,-0.1965,-0.1928,-0.1999,-0.1983,0.7601,0.7597,0.7598,0.7599,0.7622,0.7618,0.7619,0.7619,0.948,1.0,1.0,1.0
+MAR,0.1,-0.2247,-0.2182,-0.2071,-0.1983,0.7532,0.7534,0.7534,0.7533,0.7617,0.762,0.762,0.7619,0.8966,1.0,1.0,1.0
+MAR,0.2,-0.2371,-0.2094,-0.1888,-0.1983,0.7478,0.7473,0.7472,0.7474,0.7623,0.7619,0.7617,0.7619,0.8051,1.0,1.0,1.0
+MCAR,0.05,-0.1951,-0.1971,-0.1964,-0.1983,0.7612,0.7614,0.7614,0.7614,0.7617,0.7619,0.7619,0.7619,0.9492,1.0,1.0,1.0
+MCAR,0.1,-0.206,-0.196,-0.1835,-0.1983,0.758,0.7581,0.7579,0.7582,0.7617,0.7619,0.7617,0.7619,0.8933,1.0,1.0,1.0
+MCAR,0.2,-0.2067,-0.2012,-0.1722,-0.1983,0.7666,0.7657,0.7653,0.7656,0.7629,0.762,0.7615,0.7619,0.8083,1.0,1.0,1.0

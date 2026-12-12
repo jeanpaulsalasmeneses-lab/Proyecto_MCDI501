@@ -1,0 +1,3 @@
+criterio,umbral,accuracy,precision,recall,F1,especificidad,balanced acc.,AUC-ROC,AP (precisión promedio),Brier,VP,FP,FN,VN
+"Umbral 0,50",0.5,0.8182,0.6798,0.337,0.4506,0.9549,0.646,0.7619,0.5196,0.1389,671,316,1320,6693
+Máx. F1 en validación interna,0.26,0.7878,0.5205,0.5168,0.5186,0.8647,0.6908,0.7619,0.5196,0.1389,1029,948,962,6061

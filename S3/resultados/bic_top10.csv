@@ -1,0 +1,11 @@
+bloques_txt,k,logL,AIC,BIC,ΔBIC,peso BIC
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + edad + sexo + educación,11,-9191.19,18404.381,18491.856,0.0,0.333
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + sexo + educación + estado civil,12,-9186.662,18397.324,18492.751,0.895,0.213
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + edad + educación,10,-9197.062,18414.124,18493.647,1.791,0.136
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + log pago ago. + edad + sexo + educación,12,-9187.42,18398.841,18494.268,2.412,0.1
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + log pago ago. + sexo + educación + estado civil,13,-9182.858,18391.716,18495.096,3.24,0.066
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + edad + sexo + educación + estado civil,13,-9183.362,18392.724,18496.104,4.248,0.04
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + log pago ago. + edad + educación,11,-9193.478,18408.955,18496.43,4.574,0.034
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + log pago ago. + edad + sexo + educación + estado civil,14,-9179.585,18387.17,18498.502,6.646,0.012
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + educación + estado civil,11,-9195.17,18412.34,18499.815,7.959,0.006
+PAY_0 (gravedad) + PAY_3 ≥ 2 + log límite + log pago sep. + edad + sexo,8,-9210.17,18436.34,18499.958,8.102,0.006

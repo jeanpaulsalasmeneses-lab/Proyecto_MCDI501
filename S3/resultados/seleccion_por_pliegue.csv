@@ -1,0 +1,13 @@
+bloque,Modelo 1 (S1–S2),Modelo 2 (stepwise),Modelo 3 (BIC)
+PAY_0 (gravedad),1.0,1.0,1.0
+PAY_2 ≥ 2,1.0,0.0,0.0
+PAY_3 ≥ 2,0.0,1.0,1.0
+log límite,1.0,1.0,1.0
+log pago sep.,1.0,1.0,1.0
+log pago ago.,0.0,0.9,0.0
+slog factura sep.,0.0,0.0,0.0
+utilización,0.0,0.1,0.0
+edad,0.0,0.9,0.7
+sexo,0.0,1.0,0.5
+educación,0.0,1.0,0.7
+estado civil,0.0,1.0,0.3
