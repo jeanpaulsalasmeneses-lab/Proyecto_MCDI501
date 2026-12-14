@@ -1,0 +1,13 @@
+bloque,en el modelo final,frecuencia de selección (bootstrap),frecuencia en pliegues de VC
+PAY_0 (gravedad),True,1.0,1.0
+PAY_2 ≥ 2,False,0.085,0.0
+PAY_3 ≥ 2,True,1.0,1.0
+log límite,True,1.0,1.0
+log pago sep.,True,1.0,1.0
+log pago ago.,True,0.755,0.9
+slog factura sep.,False,0.16,0.0
+utilización,False,0.33,0.1
+edad,True,0.76,0.9
+sexo,True,0.985,1.0
+educación,True,1.0,1.0
+estado civil,True,0.96,1.0

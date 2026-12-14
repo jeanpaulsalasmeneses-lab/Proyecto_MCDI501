@@ -1,0 +1,16 @@
+indicador,valor
+n (casos completos de entrenamiento),18847.0
+R²,0.610051137682855
+R² ajustado,0.6099683547803357
+MAE en ajuste (escala log),1.3287449449973594
+RMSE en ajuste (escala log),2.0020672408513116
+F global,7369.289057491739
+p del F,0.0
+Breusch–Pagan LM,3683.9764802732184
+p Breusch–Pagan,0.0
+asimetría de residuos,-0.97136196883346
+curtosis exceso de residuos,3.630512149641139
+Jarque–Bera,13314.459040314265
+Cook > 4/n (n.º),1819.0
+Cook máximo,0.02455476229567877
+"Durbin–Watson (orden de ID, referencial)",1.9983080149764914

@@ -1,0 +1,4 @@
+modelo,AUC CV media,EE,diferencia pareada media vs mejor,EE diferencia pareada,AP CV media,parámetros,cumple 1 EE
+Modelo 1 (S1–S2),0.75229,0.00152,-0.0139,0.00126,0.51678,6,False
+Modelo 2 (stepwise),0.76619,0.0017,0.0,0.0,0.53527,14,True
+Modelo 3 (BIC),0.76365,0.00162,-0.00254,0.00058,0.53247,11,False

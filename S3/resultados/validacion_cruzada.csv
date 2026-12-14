@@ -1,0 +1,4 @@
+modelo,AUC media,AUC EE,AP media,AP EE,Brier media,Brier EE,recall media,recall EE,F1 media,F1 EE,balanced_acc media,balanced_acc EE,AUC train media,parámetros (media)
+Modelo 1 (S1–S2),0.7523,0.0015,0.5168,0.0029,0.1389,0.0006,0.3433,0.0038,0.4575,0.0043,0.6493,0.0021,0.7526,6.0
+Modelo 2 (stepwise),0.7662,0.0017,0.5353,0.0037,0.1371,0.0006,0.3456,0.0031,0.4586,0.0036,0.6499,0.0018,0.7676,13.9
+Modelo 3 (BIC),0.7637,0.0016,0.5325,0.0037,0.1374,0.0006,0.3483,0.0029,0.461,0.0036,0.651,0.0017,0.766,9.9

@@ -1,0 +1,25 @@
+mecanismo,nivel,estrategia,n entrenamiento,DE log(1+x),r log(1+x) con slog(BILL_AMT2),MAE log,RMSE log,KS frente a original (log)
+MCAR,0.05,Original,21000,3.2545,0.6871,,,0.0
+MCAR,0.05,Eliminación,19975,3.2595,0.687,,,0.0015
+MCAR,0.05,Imputación simple,21000,3.1866,0.6705,2.013,3.2874,0.025
+MCAR,0.05,Imputación por regresión,21000,3.2206,0.6926,1.3061,1.967,0.0088
+MCAR,0.1,Original,21000,3.2545,0.6871,,,0.0
+MCAR,0.1,Eliminación,18927,3.2425,0.689,,,0.0022
+MCAR,0.1,Imputación simple,21000,3.093,0.6478,2.2209,3.5555,0.0505
+MCAR,0.1,Imputación por regresión,21000,3.1728,0.702,1.4045,2.1399,0.0166
+MCAR,0.2,Original,21000,3.2545,0.6871,,,0.0
+MCAR,0.2,Eliminación,16896,3.2582,0.6879,,,0.0024
+MCAR,0.2,Imputación simple,21000,2.9514,0.6139,2.094,3.3951,0.1
+MCAR,0.2,Imputación por regresión,21000,3.1028,0.7117,1.3587,2.0425,0.0339
+MAR,0.05,Original,21000,3.2545,0.6871,,,0.0
+MAR,0.05,Eliminación,19891,3.2259,0.7008,,,0.0106
+MAR,0.05,Imputación simple,21000,3.1477,0.682,2.6644,4.1571,0.0367
+MAR,0.05,Imputación por regresión,21000,3.1901,0.7027,1.9799,2.6965,0.0165
+MAR,0.1,Original,21000,3.2545,0.6871,,,0.0
+MAR,0.1,Eliminación,18847,3.2062,0.7124,,,0.0183
+MAR,0.1,Imputación simple,21000,3.0528,0.6773,2.5535,4.0497,0.069
+MAR,0.1,Imputación por regresión,21000,3.134,0.7167,1.9053,2.6409,0.0307
+MAR,0.2,Original,21000,3.2545,0.6871,,,0.0
+MAR,0.2,Eliminación,16752,3.1737,0.7239,,,0.035
+MAR,0.2,Imputación simple,21000,2.8634,0.6466,2.4595,3.9593,0.1346
+MAR,0.2,Imputación por regresión,21000,3.04,0.7348,1.7569,2.485,0.0563
