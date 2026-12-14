@@ -1,6 +1,6 @@
 verificación,valor S1/S2,valor en la base,fuente,implicancia para S3
-Valores faltantes (NaN) en las 25 columnas,0,0,S1 calidad.csv,No hay faltantes: la base real no se imputa.
-Porcentaje máximo de faltantes por variable,0,0,S1 calidad.csv,Ninguna variable requiere tratamiento.
+Valores faltantes (NaN) en las 25 columnas,0,0,S1 calidad.csv,No hay faltantes: se aplica la regla MCAR del curso (§3.4).
+Porcentaje máximo de faltantes por variable,0,0,S1 calidad.csv,Se generan faltantes MCAR en PAY_AMT1 y se guardan los originales.
 ID repetidos / filas duplicadas exactas,0,0,S1 §1.2,Cada fila es un cliente.
 Perfiles repetidos sin ID (copias adicionales),35,35,S2 robustez.csv,Se conservan; sensibilidad con partición agrupada (§4.3).
 "Códigos PAY_0 −2, −1, 0 (sin atraso positivo)",23182,23182,S2 parametros_validados.json,"Códigos de estado, no faltantes; categoría de referencia."
