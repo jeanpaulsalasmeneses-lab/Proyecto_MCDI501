@@ -123,10 +123,13 @@ def main():
     est = s1.estilos()
     md = re.sub(r"<!--.*?-->", "", FUENTE_MD.read_text(encoding="utf-8"), flags=re.S)
     md = md.replace("{{REPO}}", s1.REPO).replace("{{COMMIT}}", s1.git("rev-parse", "--short", "HEAD"))
-    assert "{{" not in md, "Quedó un marcador {{...}} sin reemplazar."
+    # Errores explícitos (no assert): con «python -O» los assert se omiten y el control no correría.
+    if "{{" in md:
+        sys.exit("ERROR: quedó un marcador {{...}} sin reemplazar en informe_sumativa3.md.")
     pendientes = re.findall(r"\[\[PENDIENTE: (.+?)\]\]", md + "".join(PORTADA.values()))
-    if final:
-        assert not pendientes, f"Quedan {len(pendientes)} pendientes: no se genera la versión final."
+    if final and pendientes:
+        sys.exit(f"ERROR: quedan {len(pendientes)} pendientes ({'; '.join(pendientes)}): "
+                 "no se genera la versión final.")
     s1.verificar_glifos(md + "".join(PORTADA.values()))
 
     doc = s2.InformeS2(str(SALIDA), pagesize=A4, leftMargin=s1.MARGEN, rightMargin=s1.MARGEN,

@@ -12,17 +12,15 @@ resultados integrados, discusión y conclusiones.
 
 # Resumen ejecutivo
 
-**Problema.** Un banco necesita anticipar qué clientes de tarjeta de crédito no pagarán el mes siguiente para priorizar la cobranza preventiva con una capacidad de revisión limitada. Se usaron 30.000 clientes de Taiwán (2005), con 22,12 % de incumplimiento.
+**Qué se hizo.** Un banco necesita anticipar qué clientes de tarjeta de crédito no pagarán el mes siguiente, para priorizar la cobranza preventiva con una capacidad de revisión limitada. Con 30.000 clientes de Taiwán (2005; 22,12 % de incumplimiento), se convirtieron las señales que S1 identificó y S2 validó (atraso reciente, límite y pagos) en un modelo de regresión logística. Siguiendo la regla del curso, se simuló un 10 % de faltantes en el pago de septiembre y se imputó por regresión. Se compararon tres modelos y se midió la estabilidad del elegido con 10.000 remuestras bootstrap.
 
-**Cómo se llegó aquí.** S1 identificó las señales: el atraso de septiembre multiplica el riesgo por 3,64 y quienes incumplen tienen un límite menor. S2 las validó con bootstrap, permutación y Monte Carlo, y mostró que focalizar en el atraso más que duplica los incumplimientos detectados. S3 convierte esa evidencia en un modelo de regresión logística.
+**Qué se encontró.**
 
-**Resultados.**
+- **El atraso es la señal dominante:** un atraso grave en septiembre multiplica por 8,6 las chances de incumplir, y uno en julio, por 2,1. Un límite y un pago mayores las reducen. Estos efectos son estables en el bootstrap.
+- **El modelo ordena bien la cartera:** el modelo final (stepwise por AIC) tiene AUC 0,762 en prueba, sin sobreajuste. Con clases ponderadas detecta el 56 % de los incumplimientos (34 % sin ponderar), a cambio de más falsas alarmas.
+- **La imputación no cambia las conclusiones:** los coeficientes principales se mueven menos de 0,1 EE respecto de la base completa.
 
-- **Faltantes:** la base no tiene faltantes, así que se aplicó la regla del curso: 10 % MCAR en el pago de septiembre, imputado por regresión (3.033 valores). Los coeficientes principales del modelo cambian menos de 0,1 EE frente a la base completa.
-- **Modelo:** el modelo final es el stepwise por AIC, elegido por validación cruzada. Tiene AUC 0,762 en prueba y coeficientes estables en 10.000 remuestras bootstrap. El atraso grave de septiembre (OR 8,61) y el de julio (OR 2,07) son las señales dominantes; un límite y un pago mayores reducen las chances.
-- **Clasificación:** con clases ponderadas (peso 2,26) detecta 56 % de los incumplimientos; sin ponderar, solo 34 %.
-
-**Recomendación.** Si la capacidad alcanza solo para los clientes con atraso grave, basta la regla PAY_0 ≥ 2, que rinde igual que el modelo. Con más capacidad, el modelo identifica 33,6 incumplimientos más (IC 95 % [17,4; 57,8]) con el mismo esfuerzo.
+**Qué decisión tomar.** Una política de cobranza escalonada. Si la capacidad alcanza solo para los clientes con atraso grave, basta la regla PAY_0 ≥ 2: rinde igual que el modelo y es más transparente. Con más capacidad, conviene que el modelo ordene al resto: con 2.045 revisiones identifica 33,6 incumplimientos más (IC 95 % [17,4; 57,8]) con el mismo esfuerzo.
 
 # 1. Introducción
 
@@ -36,7 +34,7 @@ Se usa la misma base de S1 y S2 (`UCI_Credit_Card.csv`; Yeh y Lien, 2009), verif
 
 > Notebook §3–§8. Cada decisión responde a un hallazgo de S1 o a una recomendación de S2.
 
-**Datos y partición.** Partición 70/30 estratificada por incumplimiento (semilla 5012026, la misma de la Formativa 2): 21.000 clientes de entrenamiento y 9.000 de prueba, ambos con 22,12 % de incumplimiento. Todo lo que aprende de los datos (imputador, escalado, selección, umbral) se ajusta solo con entrenamiento. Como S1 y S2 exploraron la base completa, la prueba evalúa el procedimiento, pero **no es una validación externa**.
+**Datos y partición.** Partición 70/30 estratificada por incumplimiento (semilla 5012026, la misma de la Formativa 2): 21.000 clientes de entrenamiento y 9.000 de prueba, ambos con 22,12 % de incumplimiento. Todo lo que aprende de los datos (imputador, escalado, selección, umbral) se ajusta solo con entrenamiento. La prueba evalúa el procedimiento, pero no es una validación externa (ver Alcances y limitaciones).
 
 **Faltantes.** La base no tiene faltantes. Siguiendo la regla del curso, se borró al azar (MCAR) el 10 % del pago de septiembre (PAY_AMT1), guardando los valores originales. Se compararon tres estrategias: eliminación, mediana e imputación por regresión lineal múltiple con cuatro predictores elegidos por las correlaciones de S1. La estrategia elegida define el dataset de modelamiento. MAR y 5 % / 20 % de faltantes quedan como sensibilidad (Rubin, 1976; Little y Rubin, 2019).
 
@@ -161,7 +159,7 @@ Tabla: Modelo final: IC tradicional (Wald) y bootstrap BCa (B = 10.000) de β y 
 | Utilización | 0,035 | [−0,008; 0,078] | [−0,010; 0,078] | 1,04 | [0,99; 1,08] | 1,01 | Inestable |
 | Educ.: universidad | −0,032 | [−0,119; 0,054] | [−0,119; 0,051] | 0,97 | [0,89; 1,05] | 0,99 | Inestable |
 
-La razón entre el EE bootstrap y el de Wald está entre 0,99 y 1,05: con *n* = 21.000 la aproximación normal es fiable y los IC BCa casi coinciden con los tradicionales (Figura 3). Diez parámetros son robustos, incluido todo el comportamiento de pago. Son inestables:
+La razón entre el EE bootstrap y el de Wald está entre 0,99 y 1,05: con *n* = 21.000 la aproximación normal es fiable y los IC BCa casi coinciden con los tradicionales (Figura 3). Diez de los 15 parámetros son robustos: los nueve predictores marcados en la tabla, que incluyen todo el comportamiento de pago, y el intercepto. Son inestables:
 - educación universitaria y secundaria (23 % y 3 % de cambios de signo);
 - estado civil «otros» (20 %);
 - la utilización (6 %), el último bloque que admitió el AIC.
@@ -174,7 +172,7 @@ Este bootstrap mide la estabilidad del **modelo elegido**. La incertidumbre del 
 
 > Notebook §8; tablas `vif_modelo_final.csv`, `linealidad_logit.csv`, `influyentes_modelo_final.csv` y `sensibilidad_particion_agrupada.csv`.
 
-- **Multicolinealidad:** VIF ≤ 1,57 (Kutner et al., 2005).
+- **Multicolinealidad:** en el modelo final, VIF ≤ 1,57 (Kutner et al., 2005). Es otro cálculo que el de la Metodología (máximo 1,86): aquel usa las variables originales con una sola factura; este, los predictores transformados del modelo final.
 - **Linealidad en el logit:** log límite y edad son lineales (*p* = 0,985 y 0,48). Los pagos no: para el de septiembre, un spline mejora el ajuste (Box–Tidwell *p* = 0,002), aunque BIC no lo justifica (ΔBIC = +5,6). La causa son los clientes con pago cero; queda como limitación y explica parte de la descalibración.
 - **Influencia:** la distancia de Cook máxima es 0,0039 y excluir un cliente cambia un coeficiente como máximo en 0,24 EE (jackknife exacto). Los casos más influyentes son incumplidores con probabilidad estimada baja: «sorpresas», no errores de registro. Los influyentes de S2 pierden relevancia (el mejor ubicado está en el rango 96 de Cook) porque la escala logarítmica neutraliza los extremos. No se eliminó ninguna observación.
 - **Residuos:** los residuos agrupados quedan dentro de ±2 EE salvo en probabilidades intermedias, el mismo patrón de la calibración.
@@ -218,7 +216,7 @@ Tabla: Incumplimientos identificados en prueba (1.991 en total) a igual capacida
 
 **Cómo cada fase informó la siguiente.**
 
-- **Atraso de septiembre:** S1 lo identificó (RR 3,64) y S2 lo validó como robusto. En S3 es un OR de 8,61 [7,62; 9,64], robusto en el bootstrap.
+- **Atraso de septiembre:** S1 lo identificó (RR 3,64) y S2 lo validó como robusto. En S3 tiene un OR de 8,61 (IC BCa [7,62; 9,64]; el de Wald de la Tabla 2 es casi igual), robusto en el bootstrap.
 - **Límite:** robusto en S2. En S3 tiene un OR de 0,81 por DE, pero lo fija el propio banco, así que no debe leerse como causa.
 - **Pagos:** sensibles a los extremos en S2. Por eso se usaron en escala log, donde son estables.
 - **Correlaciones de S1:** guiaron los predictores de la imputación.
@@ -234,7 +232,7 @@ Ningún resultado de S3 contradice a S1 o S2. Lo que S3 agrega es la combinació
 - La calibración es imperfecta y el pago no es lineal cerca de cero: antes de usar las probabilidades para provisiones habría que recalibrar con datos nuevos.
 - La selección es incierta en la periferia del modelo.
 - Sin costos reales, el umbral, la ponderación y la capacidad son decisiones de negocio.
-- Sexo y estado civil no deberían usarse para decisiones individuales sin una revisión legal y de equidad. El modelo sin demográficas pierde solo 0,003 de AUC.
+- Sexo y estado civil no deberían usarse para decisiones individuales sin una revisión legal y de equidad; excluirlos cuesta poco (§3.3).
 
 # 5. Conclusiones y recomendaciones
 
