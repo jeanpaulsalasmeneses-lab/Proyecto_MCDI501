@@ -20,7 +20,7 @@ Análisis exploratorio, inferencial y predictivo del dataset *Default of Credit 
 | S3 (Fase 4) | [`S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb`](S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb) | Cierre: regla MCAR del curso (10 % en PAY_AMT1, originales guardados) e imputación por regresión múltiple con tres estrategias, VIF de candidatos, tres modelos logísticos (S1–S2, stepwise por AIC, BIC reducido), validación cruzada del procedimiento, clases ponderadas, umbral y calibración, bootstrap de coeficientes (B = 10.000), diagnóstico, impacto de la imputación y decisión a igual capacidad. |
 | S3 | `S3/resultados/` | Tablas CSV, figuras PNG (`figuras/`), `cifras_S3.json` (cifras del informe y la presentación) y `manifiesto.csv` (huellas de las tablas). |
 | S3 | [`S3/docs/mcdi501_s3_grupo7.pdf`](S3/docs/mcdi501_s3_grupo7.pdf) | Informe técnico de S3, de máximo 10 páginas en total (texto en `S3/docs/informe_sumativa3.md`, generado con `S3/docs/generar_informe.py`). |
-| S3 | [`S3/presentacion/`](S3/presentacion/) | Presentación editable (`.pptx`, 11 diapositivas, 10 min, con notas del orador) y guion con preguntas probables. El enlace al video va en la portada del informe (`VIDEO` en `S3/docs/generar_informe.py`). |
+| S3 | [`S3/presentacion/`](S3/presentacion/) | Presentación editable (`.pptx`, 12 diapositivas, 10 min, con notas del orador) y guion con preguntas probables. El enlace al video va en la portada del informe (`VIDEO` en `S3/docs/generar_informe.py`). |
 
 ## Estructura
 
