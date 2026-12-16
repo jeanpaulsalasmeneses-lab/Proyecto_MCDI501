@@ -240,7 +240,7 @@ Ningún resultado de S3 contradice a S1 o S2. Lo que S3 agrega es la combinació
 - **El atraso reciente y su persistencia son la señal dominante del incumplimiento**; el límite y el monto pagado la moderan. El resultado de S1, validado en S2, se sostiene en un modelo multivariado con coeficientes estables.
 - **Modelo recomendado:** logística de 15 parámetros elegida por validación cruzada (AUC 0,762 en prueba), con clases ponderadas para clasificar (recall 0,560). Si se prefiere un modelo más simple, el reducido por BIC (11 parámetros) rinde prácticamente igual.
 - **Política de cobranza escalonada:** con capacidad pequeña, la regla PAY_0 ≥ 2, más transparente e igual de efectiva; con más capacidad, el modelo para ordenar al resto (+33,6 incumplimientos con *C* = 2.045).
-- **Datos incompletos:** imputar por regresión ajustada en entrenamiento y, en producción, pasar a imputación múltiple (varios datasets imputados con ruido, combinados con las reglas de Rubin, 1987) para propagar la incertidumbre de los faltantes. Evitar la eliminación en producción y registrar el patrón de pérdida.
+- **Datos incompletos:** imputar por regresión ajustada en entrenamiento y, en producción, pasar a imputación múltiple (varios datasets imputados con ruido, combinados con las reglas de Rubin, 1987) para propagar la incertidumbre de los faltantes. Evitar la eliminación y registrar el patrón de pérdida.
 - **Próximos pasos:** validar con otra cartera o período, modelar el pago cero con un término propio y recalibrar, incorporar los costos reales de cada error para fijar el umbral y revisar la equidad antes de usar variables demográficas.
 
 # Referencias
