@@ -14,7 +14,10 @@ Uso, desde la raíz del repositorio (mismas dependencias que los informes de S1 
 - Las figuras son las que genera el notebook S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb en
   S3/resultados/figuras/; ejecutar antes el notebook.
 - Límite de la pauta de S3: máximo 10 páginas EN TOTAL, incluida la portada. Con --final se
-  detiene si quedan marcadores [[PENDIENTE: ...]] o si el PDF supera las 10 páginas.
+  detiene si quedan marcadores [[PENDIENTE: ...]], si falta el enlace al video (VIDEO) o si el
+  PDF supera las 10 páginas.
+- La guía de la presentación pide incluir el enlace al video en el informe: va en la portada
+  (constante VIDEO). Mientras esté vacía, la portada muestra el pendiente.
 
 Salida: S3/docs/mcdi501_s3_grupo7.pdf
 """
@@ -45,6 +48,8 @@ from reportlab.platypus import (Frame, Image, NextPageTemplate, PageBreak,  # no
 FUENTE_MD = AQUI / "informe_sumativa3.md"
 SALIDA = AQUI / "mcdi501_s3_grupo7.pdf"
 MAX_PAGINAS_TOTAL = 10   # incluida la portada
+# Enlace al video de la presentación (YouTube o Drive, con acceso por enlace). Pegar aquí antes de --final.
+VIDEO = ""
 
 PORTADA = {
     "Título del proyecto": "Señales de riesgo de incumplimiento en clientes de tarjetas de crédito",
@@ -52,8 +57,9 @@ PORTADA = {
                    "y Pavel Chávez San Martín (Grupo 7)",
     "Dataset": "Default of Credit Card Clients (UCI, Taiwán, 2005)",
     "Docente": "Dr. Jean Paul Maidana González",
-    "Fecha": "13/12/2026",
+    "Fecha": "14/12/2026",
     "Repositorio GitHub": s1.REPO,
+    "Video de la presentación": VIDEO or "[[PENDIENTE: enlace al video]]",
 }
 
 
@@ -94,9 +100,9 @@ def recuadro_evaluacion(est):
     texto = ("<b>Fase del proyecto:</b> Fase 4: cierre y comunicación (ponderación 60 %, 108 pts)<br/>"
              "<b>Entregables:</b> Informe PDF (máx. 10 págs. en total) · Notebook "
              "<font name=\"Mono\" size=\"9\">S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb</font> · "
-             "Resultados en <font name=\"Mono\" size=\"9\">S3/resultados/</font> · Presentación<br/>"
+             "Resultados en <font name=\"Mono\" size=\"9\">S3/resultados/</font> · Video (enlace en la portada)<br/>"
              "<b>Criterios:</b> imputación (21) · regresión logística (30) · bootstrap (30) · "
-             "impacto de la imputación (9) · criterios restantes de la pauta (2 × 9)<br/>"
+             "impacto de la imputación (9) · informe (9) · presentación (9)<br/>"
              "<b>Entrada:</b> resultados de S1 y S2 y modelo de la Formativa 2 · "
              "<b>Salida:</b> modelo final, evaluación y recomendación operativa.")
     titulo = Paragraph("<b>Información de la evaluación</b>", ParagraphStyle(
@@ -117,10 +123,13 @@ def main():
     est = s1.estilos()
     md = re.sub(r"<!--.*?-->", "", FUENTE_MD.read_text(encoding="utf-8"), flags=re.S)
     md = md.replace("{{REPO}}", s1.REPO).replace("{{COMMIT}}", s1.git("rev-parse", "--short", "HEAD"))
-    assert "{{" not in md, "Quedó un marcador {{...}} sin reemplazar."
-    pendientes = re.findall(r"\[\[PENDIENTE: (.+?)\]\]", md)
-    if final:
-        assert not pendientes, f"Quedan {len(pendientes)} pendientes: no se genera la versión final."
+    # Errores explícitos (no assert): con «python -O» los assert se omiten y el control no correría.
+    if "{{" in md:
+        sys.exit("ERROR: quedó un marcador {{...}} sin reemplazar en informe_sumativa3.md.")
+    pendientes = re.findall(r"\[\[PENDIENTE: (.+?)\]\]", md + "".join(PORTADA.values()))
+    if final and pendientes:
+        sys.exit(f"ERROR: quedan {len(pendientes)} pendientes ({'; '.join(pendientes)}): "
+                 "no se genera la versión final.")
     s1.verificar_glifos(md + "".join(PORTADA.values()))
 
     doc = s2.InformeS2(str(SALIDA), pagesize=A4, leftMargin=s1.MARGEN, rightMargin=s1.MARGEN,

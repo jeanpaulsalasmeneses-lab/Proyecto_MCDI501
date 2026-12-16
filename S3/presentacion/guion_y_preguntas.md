@@ -1,6 +1,11 @@
 # Sumativa 3: guion de la presentación y preguntas probables
 
-Archivo de apoyo de `mcdi501_s3_grupo7_presentacion.pptx` (10 diapositivas, 10 minutos). Las notas del orador de cada diapositiva contienen el mismo texto. La distribución entre integrantes es una **propuesta** que el grupo puede ajustar; este documento no registra ninguna grabación ni ensayo. Las cifras provienen de `S3/resultados/` y del notebook `S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb`.
+Archivo de apoyo de `mcdi501_s3_grupo7_presentacion.pptx` (11 diapositivas, 10 minutos). Las notas del orador de cada diapositiva contienen el mismo texto. La distribución entre integrantes es una **propuesta** que el grupo puede ajustar; este documento no registra ninguna grabación ni ensayo. Las cifras provienen de `S3/resultados/` y del notebook `S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb`.
+
+**Para la entrega (guía del profesor):**
+- el video dura como máximo 10 minutos, tiene resolución mínima de 720p y **participan los cuatro integrantes**;
+- se sube a YouTube o Drive con acceso por enlace;
+- el enlace se pega en `S3/docs/generar_informe.py` (constante `VIDEO`) y el informe se regenera con `--final`.
 
 ## Tiempos y distribución
 
@@ -8,14 +13,15 @@ Archivo de apoyo de `mcdi501_s3_grupo7_presentacion.pptx` (10 diapositivas, 10 m
 |---:|---|---:|---|
 | 1 | Portada | 30 s | Jairo Barraza Salazar |
 | 2 | De la evidencia validada al modelo | 60 s | Jairo Barraza Salazar |
-| 3 | Faltantes: experimento controlado | 60 s | Jairo Barraza Salazar |
-| 4 | Tres especificaciones | 60 s | Javier Huamani Barrera |
-| 5 | Evaluación y modelo final | 60 s | Javier Huamani Barrera |
-| 6 | Bootstrap (primeros 30 s / últimos 60 s) | 90 s | Javier Huamani Barrera / Jean Paul Salas Meneses |
-| 7 | Decisión a igual capacidad | 90 s | Jean Paul Salas Meneses |
-| 8 | Diagnóstico e impacto de la imputación | 60 s | Pavel Chávez San Martín |
-| 9 | Conclusiones | 60 s | Pavel Chávez San Martín |
-| 10 | Limitaciones y preguntas | 30 s | Pavel Chávez San Martín |
+| 3 | Faltantes: regla MCAR del curso | 60 s | Jairo Barraza Salazar |
+| 4 | Tres especificaciones | 50 s | Javier Huamani Barrera |
+| 5 | Evaluación, curva ROC y modelo final | 40 s | Javier Huamani Barrera |
+| 6 | Clasificación con clases ponderadas: matrices de confusión | 40 s | Javier Huamani Barrera |
+| 7 | Bootstrap (primeros 20 s / últimos 60 s) | 80 s | Javier Huamani Barrera / Jean Paul Salas Meneses |
+| 8 | Decisión a igual capacidad | 90 s | Jean Paul Salas Meneses |
+| 9 | Diagnóstico e impacto de la imputación | 60 s | Pavel Chávez San Martín |
+| 10 | Conclusiones | 60 s | Pavel Chávez San Martín |
+| 11 | Limitaciones y preguntas | 30 s | Pavel Chávez San Martín |
 
 Cada integrante habla 2 min 30 s; en total son 10 min.
 
@@ -25,45 +31,47 @@ Cada integrante habla 2 min 30 s; en total son 10 min.
 
 1. *(30 s)* Presentamos el cierre del proyecto: S1 identificó señales de riesgo, S2 las validó y en S3 las convertimos en un modelo que ordena la cartera y apoya una decisión de cobranza.
 2. *(60 s)* S1 encontró que el atraso de septiembre multiplica el riesgo por 3,6 y que quienes incumplen tienen menor límite; S2 lo validó con remuestreo. Usamos la misma base de 30.000 clientes, verificada por su huella digital. Una advertencia honesta: como S1 y S2 vieron toda la base, nuestro conjunto de prueba evalúa el procedimiento, pero no es una validación externa.
-3. *(60 s)* La base no tiene faltantes, así que no imputamos y no es posible identificar MCAR, MAR o MNAR. Para evaluar estrategias simulamos faltantes en el pago de septiembre, con mecanismos MCAR y MAR al 5, 10 y 20 % y la misma máscara para todas las estrategias. La regresión con cuatro predictores explica el 61 % y reduce el error frente a la mediana; la mediana aplana la distribución y la eliminación pierde clientes con más atraso. El experimento queda sujeto a la confirmación del docente.
+3. *(60 s)* La base no tiene faltantes, así que aplicamos la regla del curso: borramos al azar el 10 % del pago de septiembre, guardando los valores originales, y comparamos tres estrategias. La regresión con cuatro predictores explica el 59 % y reduce el error de la mediana en más de un tercio; la mediana aplana la distribución, y la eliminación pierde clientes que el modelo no podría puntuar. Elegimos la regresión: 3.033 valores imputados, y con ese dataset se ajustan todos los modelos. MAR y otros porcentajes quedan como sensibilidad.
 
-> *Transición:* «Con esa base completa, Javier explica cómo construimos y elegimos el modelo».
+> *Transición:* «Con ese dataset, Javier explica cómo construimos y elegimos el modelo».
 
-**Javier (diapositivas 4–5 y apertura de la 6, 2 min 30 s)**
+**Javier (diapositivas 4–6 y apertura de la 7, 2 min 30 s)**
 
-4. *(60 s)* Comparamos tres estrategias: el modelo fundado en S1 y S2, una selección stepwise con contrastes de razón de verosimilitudes y una búsqueda exhaustiva por BIC. Los tres coinciden en el núcleo: atraso reciente, atraso de julio, límite y pago. Un OR de 8,7 significa que las chances se multiplican por 8,7; para un cliente típico, la probabilidad pasa de 14 % a cerca de 60 %.
-5. *(60 s)* Fijamos la regla antes de mirar los resultados: gana la mayor AUC de validación cruzada del procedimiento completo y, entre los modelos a menos de un error estándar, el más simple. Ganó el stepwise, con 0,766; el de BIC quedó justo fuera y es prácticamente equivalente. En prueba la AUC es 0,762. Con umbral 0,50 el modelo detecta un tercio de los incumplimientos; con 0,26, elegido por validación interna, detecta la mitad.
-6. *(30 s)* Para medir la estabilidad remuestreamos 10.000 veces los 21.000 clientes de entrenamiento y reajustamos el modelo con la especificación fija. Todas las remuestras convergieron.
+4. *(50 s)* Comparamos tres modelos, como pidió el profesor: uno con las variables validadas en S1 y S2, un stepwise por AIC y uno reducido, el de menor BIC entre 2.048 modelos. Los tres coinciden en el núcleo: atraso reciente, atraso de julio, límite y pago. Un OR de 8,6 significa que las chances se multiplican por 8,6; para un cliente típico, la probabilidad pasa de 14 % a cerca de 60 %.
+5. *(40 s)* Fijamos la regla antes de mirar los resultados: gana la mayor AUC de validación cruzada del procedimiento completo y, entre los modelos a menos de un error estándar, el más simple. Ganó el stepwise por AIC, con 0,766; el reducido quedó justo fuera y es prácticamente equivalente. En prueba la AUC es 0,762: hay un 76 % de probabilidad de que el modelo ordene a un incumplidor por sobre un cumplidor.
+6. *(40 s)* Para clasificar ponderamos las clases: cada incumplidor pesa 2,26 y cada cumplidor 0,64. Con umbral 0,50, el modelo detecta 1.114 de los 1.991 incumplimientos de prueba, un 56 %, frente a 34 % sin ponderar, y uno de cada dos alertados incumple. El costo son más falsos positivos: 1.226. Los 877 falsos negativos son el error más caro en cobranza, porque son incumplidores que nadie revisa.
+7. *(20 s)* Para medir la estabilidad remuestreamos 10.000 veces los 21.000 clientes de entrenamiento y reajustamos el modelo con la especificación fija. Todas las remuestras convergieron.
 
 > *Transición:* «Jean Paul explica qué nos dicen esas 10.000 remuestras».
 
-**Jean Paul (resto de la diapositiva 6 y diapositiva 7, 2 min 30 s)**
+**Jean Paul (resto de la diapositiva 7 y diapositiva 8, 2 min 30 s)**
 
-6. *(60 s)* Los intervalos BCa casi coinciden con los de Wald: la razón de errores estándar va de 0,99 a 1,05. Diez de los catorce parámetros son robustos, incluido todo el comportamiento de pago; educación universitaria y secundaria y el estado civil «otros» son inestables. Esto mide la estabilidad del modelo elegido. Si repetimos la selección stepwise, solo el 31 % de las remuestras reproduce el mismo modelo: el núcleo es firme y la periferia no.
-7. *(90 s)* Si cobranza solo puede revisar *C* clientes, ¿cuántos incumplimientos encuentra cada estrategia? Usamos las capacidades de S2, llevadas a la prueba. Con 939 revisiones, la regla de atraso grave y el modelo encuentran lo mismo, unos 640, el triple que al azar; la diferencia no es significativa. Con 2.045 revisiones, el modelo encuentra 31 incumplimientos más, con un intervalo bootstrap de 14 a 55, porque ordena mejor a quienes no tienen atraso grave. La decisión: regla simple cuando la capacidad es pequeña y modelo cuando es mayor.
+7. *(60 s)* Los intervalos BCa casi coinciden con los de Wald: la razón de errores estándar va de 0,99 a 1,05. Diez de los quince parámetros son robustos, incluido todo el comportamiento de pago; educación universitaria y secundaria, el estado civil «otros» y la utilización son inestables. Esto mide la estabilidad del modelo elegido. Si repetimos la selección stepwise, solo el 17 % de las remuestras reproduce el mismo modelo: el núcleo es firme y la periferia no.
+8. *(90 s)* Si cobranza solo puede revisar *C* clientes, ¿cuántos incumplimientos encuentra cada estrategia? Usamos las capacidades de S2, llevadas a la prueba. Con 939 revisiones, la regla de atraso grave y el modelo encuentran lo mismo, unos 640, el triple que al azar; la diferencia no es significativa. Con 2.045 revisiones, el modelo encuentra 34 incumplimientos más, con un intervalo bootstrap de 17 a 58, porque ordena mejor a quienes no tienen atraso grave. La decisión: regla simple cuando la capacidad es pequeña y modelo cuando es mayor.
 
 > *Transición:* «Pavel revisa si el modelo cumple sus supuestos y cierra».
 
-**Pavel (diapositivas 8–10, 2 min 30 s)**
+**Pavel (diapositivas 9–11, 2 min 30 s)**
 
-8. *(60 s)* El modelo no tiene colinealidad (VIF máximo 1,52) ni observaciones influyentes (Cook máximo 0,004), y la validación agrupada descarta que los perfiles repetidos inflen el desempeño. La limitación es la no linealidad del pago cerca de cero. Al aplicar las estrategias de imputación al modelo final, la AUC casi no cambia; la eliminación deja sin puntaje a uno de cada diez clientes, justamente los más riesgosos, y la mediana atenúa el efecto del pago.
-9. *(60 s)* Cuatro mensajes: el atraso reciente y su persistencia son la señal dominante; el modelo ordena la cartera con AUC 0,76 y coeficientes estables; la política recomendada es escalonada; y, si en el futuro hay faltantes, la imputación por regresión preserva mejor los coeficientes y la cobertura.
-10. *(30 s)* Los límites: un solo banco y período, asociaciones no causales y sin costos reales; además, el uso de variables demográficas exige una revisión de equidad, aunque sin ellas la AUC baja apenas 0,003. Gracias; quedamos atentos a sus preguntas.
+9. *(60 s)* El modelo no tiene colinealidad: usamos una sola factura, porque con las seis el VIF llegaba a 19. Tampoco tiene observaciones influyentes (Cook máximo 0,004), y la validación agrupada descarta que los perfiles repetidos inflen el desempeño. La limitación es la no linealidad del pago cerca de cero. Al reajustar el modelo final con los tres datasets, la AUC casi no cambia: la eliminación deja sin puntaje a uno de cada diez clientes y la mediana atenúa el efecto del pago. La regresión deja el modelo prácticamente igual al de la base completa.
+10. *(60 s)* Cuatro mensajes: el atraso reciente y su persistencia son la señal dominante; el modelo ordena la cartera con AUC 0,76 y coeficientes estables, y con clases ponderadas detecta más de la mitad de los incumplimientos; la política recomendada es escalonada; y, con datos incompletos, la imputación por regresión preserva mejor los coeficientes y la cobertura.
+11. *(30 s)* Los límites: un solo banco y período, asociaciones no causales, faltantes simulados y sin costos reales; además, el uso de variables demográficas exige una revisión de equidad, aunque sin ellas la AUC baja apenas 0,003. Gracias; quedamos atentos a sus preguntas.
 
 ## Preguntas técnicas probables
 
-1. **¿Por qué no imputaron la base real?** Porque tiene 0 faltantes. Imputar inventaría valores. El experimento solo cuantifica qué pasaría con faltantes futuros.
-2. **¿Cómo saben que su MAR es MAR?** Por construcción: la probabilidad de faltar depende solo del atraso de septiembre y del límite, ambos observados, y nunca de *Y* ni del propio pago. En datos reales el mecanismo no se puede verificar.
+1. **¿Por qué imputaron si la base no tiene faltantes?** Porque la regla del curso, que el profesor nos pidió aplicar en la retroalimentación de S2, es generar entre 10 y 15 % de faltantes MCAR con semilla y guardar los originales. Así se puede medir el error de cada estrategia contra el valor verdadero, algo imposible con faltantes reales.
+2. **¿Por qué MCAR y no MAR?** MCAR es la regla del curso y define el dataset de modelamiento. MAR se evaluó como sensibilidad: la probabilidad de faltar depende solo del atraso de septiembre y del límite, ambos observados, y nunca de *Y* ni del propio pago. En datos reales el mecanismo no se puede verificar.
 3. **¿Por qué la mediana y no la media?** Porque PAY_AMT1 tiene asimetría ≈ 15 y la media es 2,7 veces la mediana: no representa a un cliente típico.
 4. **La regresión imputadora viola la homocedasticidad. ¿Invalida la imputación?** No invalida las predicciones puntuales, porque los coeficientes siguen siendo insesgados. Sí invalida los EE clásicos, por eso reportamos EE HC3. La imputación determinista subestima la variabilidad: la mejora sería una imputación estocástica o múltiple.
-5. **¿Por qué ganó el stepwise si se critica tanto?** Porque lo decidió una regla fijada antes de ver los resultados y aplicada a la validación cruzada del procedimiento completo (se repitió la selección en cada pliegue). Es prácticamente equivalente al modelo BIC (diferencia de AUC 0,0025), y su inestabilidad se cuantificó: el modelo exacto se repite en el 31 % de las remuestras.
-6. **¿Cuál es la diferencia entre OR y RR?** El OR compara chances y el RR, probabilidades. Con tasa base de 22 %, un OR de 8,7 corresponde a un RR cercano a 4 y a +46 puntos porcentuales para un cliente de referencia.
-7. **¿Por qué el atraso de julio reemplaza al de agosto?** Condicionado al atraso de septiembre, el de julio aporta más información nueva: indica persistencia. El de agosto queda redundante entre ambos. Es una asociación condicional, no una relación causal.
-8. **¿Por qué BCa y no solo percentil?** BCa corrige sesgo y asimetría. Aquí la aceleración es del orden de 10⁻³, por lo que ambos casi coinciden; lo reportamos porque lo calculamos con un jackknife exacto y lo validamos contra SciPy.
-9. **¿10.000 remuestras son suficientes?** Sí. El error Monte Carlo de los extremos es menor que 1 % del ancho del IC y las curvas de convergencia se estabilizan antes de 2.000.
-10. **¿El modelo está calibrado?** Razonablemente (Brier 0,139), pero Hosmer–Lemeshow rechaza la calibración perfecta: sobrestima el decil más bajo y subestima el sexto. Para ordenar la cartera no es crítico; para provisiones habría que recalibrar.
-11. **¿Por qué el umbral 0,26?** Maximiza F1 en probabilidades fuera de pliegue del entrenamiento; la prueba no se usó para elegirlo. La elección definitiva depende de los costos y de la capacidad, que no tenemos.
-12. **¿Hay fuga de información?** No en S3: todo se ajusta con entrenamiento y la validación agrupada da la misma AUC. Pero S1 y S2 usaron toda la base para elegir hipótesis, por eso decimos que la prueba no es una validación externa.
-13. **¿Es ético usar sexo y estado civil?** Mejoran poco la predicción. Sin variables demográficas, la AUC de validación cruzada baja solo 0,003. Recomendamos no usarlas en decisiones individuales sin una revisión legal y de equidad.
-14. **¿Qué pasa con los influyentes de S2?** Al usar log(1 + pago) pierden influencia: el mejor ubicado está en el rango 158 de Cook. No eliminamos ninguna observación.
-15. **¿Por qué no usar un modelo más complejo (bosques, boosting)?** El curso pide inferencia interpretable con regresión logística. Un modelo más flexible podría mejorar la AUC, pero perdería OR interpretables e intervalos bootstrap por coeficiente; queda como trabajo futuro.
+5. **¿Por qué ganó el stepwise si se critica tanto?** Porque lo decidió una regla fijada antes de ver los resultados y aplicada a la validación cruzada del procedimiento completo (se repitió la selección en cada pliegue). Es prácticamente equivalente al modelo reducido por BIC (diferencia de AUC 0,0027), y su inestabilidad se cuantificó: el modelo exacto se repite en el 17 % de las remuestras.
+6. **¿Por qué el stepwise por AIC incluye la utilización, si no es significativa?** AIC admite un bloque si mejora la log-verosimilitud en más que su número de parámetros, un criterio más permisivo que *p* < 0,05. La utilización mejora el AIC en solo 0,5 y el bootstrap la clasifica como inestable: no la usamos para interpretar.
+7. **¿Qué cambia al ponderar las clases?** Sobre todo el intercepto (+1,23), lo que equivale a bajar el umbral. Las pendientes cambian como máximo en 0,059 y los OR menos de 6 %, por eso los interpretamos con el modelo sin ponderar, cuyas probabilidades están calibradas. Ponderar sube el recall de 0,34 a 0,56 a costa de más falsos positivos.
+8. **¿Cuál es la diferencia entre OR y RR?** El OR compara chances y el RR, probabilidades. Con tasa base de 22 %, un OR de 8,6 corresponde a un RR cercano a 4 y a unos +45 puntos porcentuales para un cliente de referencia.
+9. **¿Por qué el atraso de julio reemplaza al de agosto?** Condicionado al atraso de septiembre, el de julio aporta más información nueva: indica persistencia. El de agosto queda redundante entre ambos. Es una asociación condicional, no una relación causal.
+10. **¿Por qué BCa y no solo percentil?** BCa corrige sesgo y asimetría. Aquí la aceleración es del orden de 10⁻³ en casi todos los términos, por lo que ambos casi coinciden; lo reportamos porque lo calculamos con un jackknife exacto y lo validamos contra SciPy.
+11. **¿10.000 remuestras son suficientes?** Sí. El error Monte Carlo de los extremos es como máximo 1 % del ancho del IC y las curvas de convergencia se estabilizan antes de 2.000.
+12. **¿El modelo está calibrado?** Razonablemente (Brier 0,139), pero Hosmer–Lemeshow rechaza la calibración perfecta: sobrestima los deciles más bajos y subestima el sexto. Para ordenar la cartera no es crítico; para provisiones habría que recalibrar.
+13. **¿Hay fuga de información?** No en S3: todo, incluido el imputador, se ajusta con entrenamiento, y la validación agrupada da la misma AUC. Pero S1 y S2 usaron toda la base para elegir hipótesis, por eso decimos que la prueba no es una validación externa.
+14. **¿Es ético usar sexo y estado civil?** Mejoran poco la predicción. Sin variables demográficas, la AUC de validación cruzada baja solo 0,003. Recomendamos no usarlas en decisiones individuales sin una revisión legal y de equidad.
+15. **¿Qué pasa con los influyentes de S2?** Al usar log(1 + pago) pierden influencia: el mejor ubicado está en el rango 96 de Cook. No eliminamos ninguna observación.
+16. **¿Por qué no usar un modelo más complejo (bosques, boosting)?** El curso pide inferencia interpretable con regresión logística. Un modelo más flexible podría mejorar la AUC, pero perdería OR interpretables e intervalos bootstrap por coeficiente; queda como trabajo futuro.

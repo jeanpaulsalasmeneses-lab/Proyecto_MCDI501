@@ -5,151 +5,242 @@ Sintaxis: la misma de los informes de S1 y S2 (# y ##, > guía, «Tabla: …», 
 {{REPO}} y {{COMMIT}}). Las rutas de las figuras son relativas a la raíz del repositorio y
 corresponden a las que genera el notebook S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb.
 Cada cifra sale de una salida del notebook o de un archivo de S3/resultados/ (cifras_S3.json);
-la sección del notebook va indicada como §.
+la sección del notebook va indicada como §. El enlace al video se define en generar_informe.py (VIDEO).
+Estructura pedida por la pauta: resumen ejecutivo, introducción, metodología integrada,
+resultados integrados, discusión y conclusiones.
 -->
 
-# 1. Objetivo, continuidad y diagnóstico metodológico
+# Resumen ejecutivo
 
-> Cierre del proyecto: S1 identificó la evidencia, S2 la validó y S3 modela, evalúa y apoya decisiones. Notebook `S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb`, §0–§2.
+**Qué se hizo.** Un banco necesita anticipar qué clientes de tarjeta de crédito no pagarán el mes siguiente, para priorizar la cobranza preventiva con una capacidad de revisión limitada. Con 30.000 clientes de Taiwán (2005; 22,12 % de incumplimiento), se convirtieron las señales que S1 identificó y S2 validó (atraso reciente, límite y pagos) en un modelo de regresión logística. Siguiendo la regla del curso, se simuló un 10 % de faltantes en el pago de septiembre y se imputó por regresión. Se compararon tres modelos y se midió la estabilidad del elegido con 10.000 remuestras bootstrap.
 
-La pregunta del proyecto es qué señales de comportamiento de pago y del perfil del cliente anticipan el incumplimiento del mes siguiente y cómo usarlas para priorizar la cobranza preventiva. S1 encontró que el atraso de septiembre multiplica el riesgo (RR = 3,64) y que quienes incumplen tienen un límite menor; S2 validó ambos hallazgos con bootstrap, permutación y Monte Carlo y dejó en `S2/parametros_validados.json` los insumos para esta fase; la Formativa 2 ajustó un primer modelo logístico. Se usa la misma base (`UCI_Credit_Card.csv`, 30.000 clientes, 22,12 % de incumplimiento; Yeh y Lien, 2009), verificada por su huella SHA-256, y el notebook comprueba que las tablas de S1 conservan las huellas registradas por S2 y que diez magnitudes clave se reproducen exactamente (§2.1).
+**Qué se encontró.**
 
-El diagnóstico previo fijó cinco decisiones. (1) La base **no tiene valores faltantes**: el criterio de imputación se aborda con un experimento controlado que no altera la base de modelamiento. (2) PAY_0 entra como **bloque de dos indicadoras** (= 1 y ≥ 2), porque su efecto no es lineal en los códigos y el código 1 es ambiguo (S2 §6.4); los códigos −2, −1 y 0, las facturas negativas y los pagos cero son datos válidos, no faltantes. (3) Los importes se transforman con logaritmo en lugar de winsorizarse, como recomendó S2 por su sensibilidad a extremos. (4) Hay una sola partición 70/30 estratificada (semilla 5012026, la misma de la Formativa 2) y todo lo que aprende de los datos (imputadores, escalado, selección, umbral) se ajusta solo con entrenamiento. (5) Como S1 y S2 exploraron la base completa, la prueba evalúa honestamente el procedimiento, pero **no es una validación externa**. El notebook se ejecutó dos veces desde un kernel nuevo, con 0 errores y tablas idénticas byte a byte (unos 8 min por ejecución; versiones en §11.3), y una celda de control comprueba que las 93 cifras citadas en su texto coinciden con los resultados (§10.4). Las cifras de este informe corresponden al commit `{{COMMIT}}`.
+- **El atraso es la señal dominante:** un atraso grave en septiembre multiplica por 8,6 las chances de incumplir, y uno en julio, por 2,1. Un límite y un pago mayores las reducen. Estos efectos son estables en el bootstrap.
+- **El modelo ordena bien la cartera:** el modelo final (stepwise por AIC) tiene AUC 0,762 en prueba, sin sobreajuste. Con clases ponderadas detecta el 56 % de los incumplimientos (34 % sin ponderar), a cambio de más falsas alarmas.
+- **La imputación no cambia las conclusiones:** los coeficientes principales se mueven menos de 0,1 EE respecto de la base completa.
 
-# 2. Valores faltantes e imputación
+**Qué decisión tomar.** Una política de cobranza escalonada. Si la capacidad alcanza solo para los clientes con atraso grave, basta la regla PAY_0 ≥ 2: rinde igual que el modelo y es más transparente. Con más capacidad, conviene que el modelo ordene al resto: con 2.045 revisiones identifica 33,6 incumplimientos más (IC 95 % [17,4; 57,8]) con el mismo esfuerzo.
 
-> Criterio 1 (21 pts). Notebook §3; tablas `calidad_recuperada.csv`, `imputacion_ols_coeficientes.csv`, `imputacion_comparacion_principal.csv` e `imputacion_sensibilidad.csv`.
+# 1. Introducción
 
-El análisis de calidad de S1, verificado en la base, confirma 0 faltantes en las 25 columnas, sin ID ni filas duplicadas. Por eso la base real no se imputa y el mecanismo de pérdida no puede identificarse: MCAR, MAR y MNAR se distinguen comparando filas con y sin dato, y aquí no las hay (Rubin, 1976; Little y Rubin, 2019). Para evaluar las estrategias se diseñó un **experimento controlado** sobre PAY_AMT1, la variable de pago presente en todos los modelos y con predictores fuertes: 2 mecanismos × 3 porcentajes (5, 10 y 20 %), con una máscara única por escenario, compartida por todas las estrategias, y los valores verdaderos guardados para medir el error. En MCAR todos tienen la misma probabilidad de perder el dato; en MAR la probabilidad depende solo de predictores observados (atraso de septiembre y límite), nunca de *Y*. MNAR (que la pérdida dependa del propio pago) no es corregible por ninguna de las tres estrategias y solo se aborda con análisis de sensibilidad. LIMIT_BAL se descartó como variable del experimento porque es casi impredecible con las demás (R² = 0,06).
+> Notebook `S3/Fase4_Riesgo_Crediticio_UCI_01.ipynb`, §0–§2.
 
-**Imputación por regresión lineal múltiple.** Se modeló log(1 + PAY_AMT1) con cuatro predictores elegidos por las correlaciones de S1, disponibilidad temporal y relevancia financiera: la factura de agosto (la que se paga en septiembre; ρ = 0,64), el pago de agosto (ρ = 0,51), el log del límite y el atraso de septiembre. *Y* no se usa. Con 18.847 casos completos de entrenamiento (MAR 10 %), R² = 0,610 (ajustado 0,610), MAE = 1,33 y RMSE = 2,00 en escala log; todos los coeficientes son significativos también con errores robustos HC3 (MacKinnon y White, 1985) y los VIF son ≤ 1,39. El diagnóstico rechaza la homocedasticidad (Breusch–Pagan, *p* < 0,001) y muestra residuos asimétricos (−0,97) por la masa de 5.249 pagos iguales a cero, que una recta no reproduce; no hay puntos influyentes (Cook máx. = 0,025). La retransformación exp(máx(η, 0)) − 1 garantiza pagos no negativos.
+La pregunta del proyecto es qué señales de comportamiento de pago y del perfil del cliente anticipan el incumplimiento del mes siguiente y cómo usarlas para priorizar la cobranza. Esta fase cierra el ciclo S1 → S2 → S3. S1 exploró y contrastó hipótesis (RR = 3,64 del atraso; límite menor en quienes incumplen). S2 validó esos resultados y dejó en `S2/parametros_validados.json` los parámetros, las correlaciones estables y las recomendaciones para esta fase. La Formativa 2 ajustó un primer modelo logístico.
 
-Tabla: Tres estrategias en el escenario principal (MAR 10 %, entrenamiento). MAE y RMSE frente al valor oculto, en escala log(1 + x); KS = distancia de Kolmogorov–Smirnov a la distribución original.
+Se usa la misma base de S1 y S2 (`UCI_Credit_Card.csv`; Yeh y Lien, 2009), verificada por su huella SHA-256. El notebook comprueba que las tablas de S1 conservan las huellas registradas por S2 y que diez magnitudes clave se reproducen exactamente (§2.1). Una matriz de trazabilidad conecta cada hallazgo de S1 con su validación en S2 y con la decisión que toma S3 (§2.2).
+
+# 2. Metodología integrada
+
+> Notebook §3–§8. Cada decisión responde a un hallazgo de S1 o a una recomendación de S2.
+
+**Datos y partición.** Partición 70/30 estratificada por incumplimiento (semilla 5012026, la misma de la Formativa 2): 21.000 clientes de entrenamiento y 9.000 de prueba, ambos con 22,12 % de incumplimiento. Todo lo que aprende de los datos (imputador, escalado, selección, umbral) se ajusta solo con entrenamiento. La prueba evalúa el procedimiento, pero no es una validación externa (ver Alcances y limitaciones).
+
+**Faltantes.** La base no tiene faltantes. Siguiendo la regla del curso, se borró al azar (MCAR) el 10 % del pago de septiembre (PAY_AMT1), guardando los valores originales. Se compararon tres estrategias: eliminación, mediana e imputación por regresión lineal múltiple con cuatro predictores elegidos por las correlaciones de S1. La estrategia elegida define el dataset de modelamiento. MAR y 5 % / 20 % de faltantes quedan como sensibilidad (Rubin, 1976; Little y Rubin, 2019).
+
+**Variables.**
+
+- PAY_0 entra como bloque de dos indicadoras (= 1 y ≥ 2), porque su efecto no es lineal en los códigos (S2).
+- Los importes se transforman con logaritmo en lugar de winsorizarse, como recomendó S2, y las continuas se estandarizan con la media y la DE de entrenamiento: su OR es «por DE».
+- Con las seis facturas el VIF llega a 19,3 (BILL_AMT2); con una sola factura, PAY_0 y PAY_2 queda bajo 2 (máximo 1,86). Por eso se usa una sola factura (§4.3).
+
+**Tres modelos logísticos** (máxima verosimilitud; OR = e^β^):
+
+- **Modelo 1:** las variables validadas en S1–S2, la especificación de la Formativa 2.
+- **Modelo 2:** stepwise bidireccional por AIC, con bloques completos, desde el modelo nulo.
+- **Modelo 3 (reducido):** el de menor BIC entre los 2.048 que contienen el bloque PAY_0.
+
+**Elección y evaluación.**
+
+- **Regla de elección, fijada de antemano:** mayor AUC en validación cruzada 5 × 2 del procedimiento completo y, entre los modelos a menos de 1 EE del mejor, el de menos parámetros (Hastie et al., 2009).
+- **Desempeño:** matrices de confusión en entrenamiento y prueba; accuracy, precisión, recall y F1; ROC-AUC y, como análisis adicional, PR-AUC.
+- **Clases ponderadas:** cada clase pesa n / (2 × tamaño de la clase), es decir, 2,26 para quienes incumplen y 0,64 para el resto.
+
+**Estabilidad y diagnóstico.** Bootstrap no paramétrico de 10.000 remuestras del modelo final, con IC percentil y BCa (aceleración por jackknife exacto; Efron, 1987) comparados con los de Wald. El diagnóstico incluye VIF, linealidad en el logit (splines y Box–Tidwell), influencia (Cook, DFBETAs, jackknife), residuos, calibración y sobreajuste.
+
+# 3. Resultados integrados
+
+## 3.1 Valores faltantes e imputación
+
+> Criterio 1 (21 pts). Notebook §3; tablas `imputacion_comparacion_principal.csv`, `imputacion_ols_coeficientes.csv` y `faltantes_PAY_AMT1_MCAR10.csv`.
+
+El análisis de calidad de S1, verificado en la base, confirma 0 faltantes en las 25 columnas. Los códigos PAY −2, −1 y 0, las facturas negativas y los pagos cero son datos válidos, no faltantes. Se eligió PAY_AMT1 porque está en todos los modelos y es predecible; LIMIT_BAL se descartó porque es casi impredecible con las demás variables (R² = 0,06).
+
+**Imputación por regresión.** Se modeló log(1 + PAY_AMT1) con cuatro predictores: la factura de agosto (la que se paga en septiembre; ρ = 0,64 en S1), el pago de agosto (ρ = 0,51), el log del límite y el atraso de septiembre. *Y* no se usa. Con 18.927 casos completos de entrenamiento, R² = 0,591. Los coeficientes son significativos también con errores robustos HC3 (MacKinnon y White, 1985) y los VIF son ≤ 1,38. Se rechaza la homocedasticidad (Breusch–Pagan, *p* < 0,001) y los residuos son asimétricos (−0,865) por los 5.249 pagos iguales a cero; ningún punto es influyente (Cook máx. = 0,023).
+
+Tabla: Tres estrategias en el escenario principal (MCAR 10 %, entrenamiento). MAE y RMSE frente al valor oculto, en escala log(1 + x); KS = distancia de Kolmogorov–Smirnov a la distribución original.
 
 | Estrategia | n | DE log | r con factura ago. | MAE | RMSE | KS |
 |---|---:|---:|---:|---:|---:|---:|
 | Original (sin faltantes) | 21.000 | 3,255 | 0,687 | — | — | — |
-| Eliminación de casos | 18.847 | 3,206 | 0,712 | — | — | 0,018 |
-| Mediana (`SimpleImputer`) | 21.000 | 3,053 | 0,677 | 2,553 | 4,050 | 0,069 |
-| Regresión múltiple | 21.000 | 3,134 | 0,717 | 1,905 | 2,641 | 0,031 |
+| Eliminación de casos | 18.927 | 3,243 | 0,689 | — | — | 0,002 |
+| Mediana (`SimpleImputer`) | 21.000 | 3,093 | 0,648 | 2,22 | 3,56 | 0,051 |
+| Regresión múltiple | 21.000 | 3,173 | 0,702 | 1,40 | 2,14 | 0,017 |
 
-La **mediana** se prefirió a la media porque PAY_AMT1 tiene asimetría ≈ 15 (la media es 2,7 veces la mediana), pero asigna el mismo valor a todos: reduce la dispersión, crea un pico artificial y diluye la correlación con la factura. La **regresión** reduce el error un 25 % en MAE y un 35 % en RMSE y preserva mejor la distribución; su costo es que, al imputar sin ruido, exagera la correlación con sus propios predictores (0,717 frente a 0,687). La **eliminación** conserva la forma de los observados, pero pierde 2.153 clientes que, bajo MAR, tienen más atraso (incumplen 34,8 % frente a 20,7 %). El orden regresión < mediana en error se mantiene en los seis escenarios (Figura 1). La base real sin imputar sigue siendo la base de modelamiento; la pertinencia del experimento con faltantes simulados queda sujeta a la confirmación del docente.
+La **mediana** reduce la dispersión, crea un pico artificial y diluye la correlación con la factura. La **regresión** tiene el menor error (MAE 1,40 frente a 2,22) y preserva mejor la distribución, aunque exagera levemente la correlación con sus predictores (0,702 frente a 0,687). La **eliminación** no sesga bajo MCAR, pero pierde 2.073 clientes de entrenamiento y no podría puntuar a 960 de prueba.
 
-![Distribución de log(1 + PAY_AMT1) según la estrategia (MAR 10 %), valor imputado frente al oculto y MAE de imputación en los seis escenarios. Notebook §3.6.](S3/resultados/figuras/imputacion_comparacion.png){0.98}
+**Decisión.** Con la regla fijada (cobertura completa y menor error), el dataset de modelamiento usa la **imputación por regresión**: 3.033 valores imputados, 2.073 en entrenamiento y 960 en prueba (Figura 1).
 
-# 3. Regresión logística: tres estrategias de especificación
+![Escenario principal MCAR 10 %: distribución de log(1 + PAY_AMT1) según la estrategia, valor imputado frente al oculto y MAE de imputación en los seis escenarios de sensibilidad. Notebook §3.6.](S3/resultados/figuras/imputacion_comparacion.png){0.98}
 
-> Criterio 2 (30 pts). Notebook §4–§5; tablas `matriz_seleccion_predictores.csv`, `stepwise_pasos.csv`, `bic_top10.csv`, `coeficientes_tres_modelos.csv` y `resumen_tres_modelos.csv`.
+## 3.2 Tres modelos de regresión logística
 
-El modelo es logit(*p*) = β0 + Σ βj xj, estimado por máxima verosimilitud; e^βj^ es el *odds ratio* (OR), que multiplica las chances *p*/(1 − *p*) y no la probabilidad. Por ejemplo, para un cliente de referencia con *p* = 0,14, un OR de 9,1 lleva la probabilidad a 0,60: un riesgo relativo de 4,3 y +46 puntos porcentuales. Se consideraron 12 bloques candidatos: PAY_0 (dos indicadoras), PAY_2 ≥ 2, PAY_3 ≥ 2, log límite, log pago de septiembre y de agosto, log con signo de la factura, utilización del cupo, edad, sexo, educación (tres indicadoras) y estado civil (dos); las continuas se estandarizaron con la media y la DE de entrenamiento, de modo que su OR es «por DE». El **modelo 1** reproduce la especificación de la Formativa 2, fundada en S1–S2. El **modelo 2** es una selección **stepwise bidireccional** desde el modelo nulo, con contrastes de razón de verosimilitudes por bloque, entrada si *p* < 0,05 y salida si *p* > 0,10. El **modelo 3** evalúa los 2.048 modelos que contienen el bloque PAY_0 y elige el de **menor BIC** = −2ℓ + *k* log *n*; a diferencia del stepwise, no depende del camino ni de valores *p*, y penaliza cada parámetro con log 21.000 ≈ 9,95 frente a 2 en AIC = −2ℓ + 2 *k*.
+> Criterio 2 (30 pts). Notebook §4–§5; tablas `matriz_seleccion_predictores.csv`, `stepwise_pasos.csv`, `bic_top10.csv` y `coeficientes_tres_modelos.csv`.
 
-Tabla: Comparación de los tres modelos (entrenamiento, n = 21.000). Todos convergen (6–7 iteraciones) sin separación; OR con IC 95 % de Wald.
+Se consideraron 12 bloques candidatos: atraso de septiembre, agosto y julio; límite; pagos de septiembre y agosto; factura; utilización del cupo; edad; sexo; educación y estado civil. El OR multiplica las chances *p*/(1 − *p*), no la probabilidad. Para un cliente de referencia con *p* = 0,14, un OR de 9 lleva la probabilidad a ≈ 0,59: un riesgo relativo de 4,2 y +45 puntos porcentuales.
 
-| Indicador | Modelo 1 (S1–S2) | Modelo 2 (stepwise) | Modelo 3 (BIC) |
+Tabla: Comparación de los tres modelos (entrenamiento, n = 21.000). Todos convergen (6–7 iteraciones) sin separación.
+
+| Indicador | Modelo 1 (S1–S2) | Modelo 2 (stepwise AIC) | Modelo 3 (BIC, reducido) |
 |---|---:|---:|---:|
-| Parámetros / log-verosimilitud | 6 / −9.315,4 | 14 / −9.179,6 | 11 / −9.191,2 |
-| AIC / BIC | 18.642,8 / 18.690,5 | **18.387,2** / 18.498,5 | 18.404,4 / **18.491,9** |
-| Pseudo R² de McFadden | 0,161 | 0,173 | 0,172 |
-| OR PAY_0 ≥ 2 | 9,13 [8,07; 10,33] | 8,74 [7,81; 9,79] | 8,63 [7,72; 9,65] |
-| OR PAY_2 ≥ 2 / PAY_3 ≥ 2 | 1,63 / — | — / 2,09 | — / 2,21 |
-| OR log límite (por DE) | 0,80 | 0,80 | 0,81 |
-| OR log pago sep. (por DE) | 0,86 | 0,82 | 0,80 |
-| Bloques adicionales | — | edad, sexo, educación, estado civil, pago ago. | edad, sexo, educación |
+| Parámetros / log-verosimilitud | 6 / −9.316,8 | 15 / −9.182,4 | 11 / −9.195,3 |
+| AIC / BIC | 18.645,6 / 18.693,3 | **18.394,9** / 18.514,1 | 18.412,7 / **18.500,2** |
+| Pseudo R² de McFadden | 0,160 | 0,173 | 0,171 |
+| OR PAY_0 ≥ 2 [IC 95 % Wald] | 9,02 [7,98; 10,21] | 8,61 [7,68; 9,65] | 8,61 [7,70; 9,64] |
+| OR PAY_2 ≥ 2 / PAY_3 ≥ 2 | 1,66 / — | — / 2,07 | — / 2,22 |
+| OR log límite (por DE) | 0,80 | 0,81 | 0,81 |
+| OR log pago sep. (por DE) | 0,86 | 0,82 | 0,81 |
+| Bloques adicionales | — | edad, sexo, educación, estado civil, pago ago. y utilización | edad, sexo y educación |
 
-Los tres métodos coinciden en el núcleo: atraso de septiembre, **atraso de julio (PAY_3 ≥ 2), que desplaza al de agosto** en ambos métodos automáticos, límite y pago. Condicionado al atraso de septiembre y al de julio, el de agosto no agrega información. Los OR del núcleo son estables entre modelos (PAY_0 ≥ 2 entre 8,6 y 9,1; límite ≈ 0,80), así que la conclusión de S1–S2 no depende de la especificación. Las demográficas entran con efectos pequeños (OR 0,84–1,06), salvo la categoría «otros o no documentado» de educación (468 clientes; OR ≈ 0,28), que probablemente refleja codificación administrativa. La evidencia BIC está repartida: el mejor modelo concentra 33 % del peso y el segundo está a ΔBIC = 0,9 (Raftery, 1995). El stepwise tiene limitaciones conocidas: valores *p* optimistas tras la selección y fronteras inestables (Harrell, 2015). Los OR describen asociaciones condicionales en datos observacionales, no efectos causales.
+Los tres métodos coinciden en el núcleo: atraso de septiembre, **atraso de julio (PAY_3 ≥ 2), que desplaza al de agosto** en los dos métodos automáticos, límite y pago. Condicionado al atraso de septiembre y al de julio, el de agosto no agrega información. Los OR del núcleo son estables entre modelos (PAY_0 ≥ 2 entre 8,6 y 9,0; límite ≈ 0,81), así que la conclusión de S1–S2 no depende de la especificación. Las demográficas entran con efectos pequeños (OR 0,84–1,06), salvo la categoría «otros o no documentado» de educación (468 clientes; OR ≈ 0,28), que probablemente refleja codificación administrativa.
 
-# 4. Evaluación y elección del modelo final
+El stepwise por AIC llegó al mismo modelo que el mínimo AIC global. Su último bloque, la utilización, mejora el AIC en solo 0,5 (*p* = 0,11). BIC penaliza más (log 21.000 ≈ 9,95 por parámetro, frente a 2 en AIC) y deja un modelo reducido de 11 parámetros, aunque con evidencia repartida: el mejor modelo concentra 32 % del peso BIC (Raftery, 1995). Los OR describen asociaciones condicionales en datos observacionales, no efectos causales.
 
-> Notebook §6; tablas `metricas_tres_modelos.csv`, `validacion_cruzada.csv`, `decision_modelo_final.csv`, `umbral_prueba.csv` y `calibracion_deciles.csv`.
+## 3.3 Evaluación y elección del modelo final
 
-Las probabilidades salen del mismo objeto de statsmodels y las métricas, de scikit-learn. Con umbral 0,50 los modelos son conservadores: en prueba, accuracy ≈ 0,818 (la clase mayoritaria logra 0,779 con recall 0), precisión ≈ 0,68 y recall ≈ 0,34. Para ordenar la cartera, los modelos 2 y 3 superan levemente al 1 (Tabla 3, Figura 2), sin sobreajuste: entrenamiento y prueba difieren en menos de 0,007 de AUC.
+> Notebook §6; tablas `metricas_tres_modelos.csv`, `metricas_ponderadas.csv`, `validacion_cruzada.csv`, `decision_modelo_final.csv` y `calibracion_deciles.csv`.
 
-Tabla: Desempeño en prueba (n = 9.000, umbral 0,50) y AUC de validación cruzada 5 × 2 en entrenamiento, repitiendo selección y escalado dentro de cada pliegue (media ± EE).
+Tabla: Desempeño en prueba (n = 9.000). AUC de validación cruzada 5 × 2 en entrenamiento, repitiendo selección y escalado en cada pliegue. Recall sin ponderar con umbral 0,50; las cuatro últimas columnas, con clases ponderadas (peso 2,26) y umbral 0,50.
 
-| Modelo | Accuracy | Precisión | Recall | F1 | Especif. | AUC | AP | AUC VC |
+| Modelo | ROC-AUC | PR-AUC | AUC VC | Recall | Recall pond. | Precisión pond. | F1 pond. | Accuracy pond. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 (S1–S2) | 0,818 | 0,679 | 0,336 | 0,450 | 0,955 | 0,755 | 0,514 | 0,752 ± 0,0015 |
-| 2 (stepwise) | 0,818 | 0,680 | 0,337 | 0,451 | 0,955 | 0,762 | 0,520 | 0,766 ± 0,0017 |
-| 3 (BIC) | 0,818 | 0,677 | 0,340 | 0,452 | 0,954 | 0,760 | 0,518 | 0,764 ± 0,0016 |
-| Clase mayoritaria | 0,779 | — | 0,000 | — | 1,000 | 0,500 | 0,221 | — |
+| 1 (S1–S2) | 0,755 | 0,514 | 0,752 | 0,334 | 0,538 | 0,503 | 0,520 | 0,780 |
+| 2 (stepwise AIC) | 0,762 | 0,518 | 0,766 | 0,337 | 0,560 | 0,476 | 0,514 | 0,766 |
+| 3 (BIC) | 0,760 | 0,517 | 0,763 | 0,342 | 0,553 | 0,483 | 0,515 | 0,770 |
+| Clase mayoritaria | 0,500 | 0,221 | — | 0,000 | — | — | — | 0,779 |
 
-**Regla de elección fijada de antemano y aplicada sin mirar la prueba:** mayor AUC de validación cruzada del *procedimiento completo* y, entre los modelos a menos de 1 EE de la mejor, el de menos parámetros (Hastie et al., 2009). El modelo 2 obtiene la mayor AUC (0,766); el umbral de 1 EE es 0,7645 y el modelo 3 queda justo por debajo (0,7637; diferencia pareada −0,0025, EE 0,0006). **El modelo final es el modelo 2 (stepwise)**, prácticamente equivalente al de BIC. Sin edad, sexo, educación ni estado civil la AUC de validación cruzada sería 0,763 (−0,0031): el costo de excluir las demográficas por razones de equidad sería bajo. El umbral que maximiza F1 en probabilidades fuera de pliegue es **0,26**; en prueba eleva el recall a 0,517 con precisión 0,520 (F1 0,519). La calibración es aceptable (Brier 0,139 frente a 0,172 de la línea base), pero Hosmer–Lemeshow la rechaza (Ĉ = 37,0; *p* < 0,001): el modelo sobrestima el decil más bajo (7,9 % frente a 6,8 %) y subestima el sexto (14,9 % frente a 19,6 %).
+**Elección.** El modelo 2 tiene la mayor AUC de validación cruzada (0,766) y el umbral de 1 EE es 0,764. El modelo 3 (0,763) queda justo por debajo: su diferencia pareada es −0,0027 (EE 0,0006). **El modelo final es el modelo 2 (stepwise por AIC, 15 parámetros)**, prácticamente equivalente al reducido. No hay sobreajuste: la AUC es 0,767 en entrenamiento, 0,766 en validación cruzada y 0,762 en prueba. Sin edad, sexo, educación ni estado civil, la AUC de validación cruzada sería 0,763 (−0,0029): excluir las demográficas por equidad costaría poco.
 
-![Curvas ROC y precisión–recall en prueba, métricas con umbral 0,50 frente a la clase mayoritaria y distribución de probabilidades estimadas. Notebook §6.2.](S3/resultados/figuras/roc_pr_metricas.png){1.0}
+**Clasificación.** Con umbral 0,50, los modelos sin ponderar casi no superan a la clase mayoritaria en accuracy (≈ 0,818 frente a 0,779) y detectan un tercio de los incumplimientos. **Con clases ponderadas** (Figura 2), el modelo final detecta en prueba 1.114 de los 1.991 incumplimientos (recall 0,560) con precisión 0,476: uno de cada dos alertados incumple. A cambio, los falsos positivos suben de 324 a 1.226.
 
-# 5. Estabilidad de los coeficientes: bootstrap no paramétrico
+La ponderación desplaza el intercepto en +1,23 y cambia las pendientes como máximo en 0,059, por lo que la interpretación de los OR no cambia. Su efecto es comparable a bajar el umbral del modelo sin ponderar a 0,24 (máximo F1 en validación interna; recall 0,538). La calibración del modelo sin ponderar es aceptable (Brier 0,139 frente a 0,172 de la línea base). Hosmer–Lemeshow la rechaza (Ĉ = 35,6; *p* < 0,001), porque el modelo subestima el decil 6 (15,0 % frente a 19,1 %).
+
+![Matrices de confusión de los tres modelos con clases ponderadas (peso 2,26) y umbral 0,50, en entrenamiento (arriba) y prueba (abajo). Notebook §6.6.](S3/resultados/figuras/matrices_confusion_ponderadas.png){0.72}
+
+![Curvas ROC y precisión–recall en prueba, métricas con umbral 0,50 frente a la clase mayoritaria y distribución de las probabilidades estimadas. Notebook §6.2.](S3/resultados/figuras/roc_pr_metricas.png){1.0}
+
+## 3.4 Estabilidad de los coeficientes: bootstrap
 
 > Criterio 3 (30 pts). Notebook §7; tablas `bootstrap_tabla_informe.csv`, `bootstrap_coeficientes.csv`, `bootstrap_error_montecarlo.csv` y `bootstrap_seleccion_stepwise.csv`.
 
-Se remuestrearon los 21.000 clientes de entrenamiento **10.000 veces** con reemplazo y en cada remuestra se reajustó el modelo final con especificación y escala fijas (Efron y Tibshirani, 1993). Las **10.000 remuestras convergieron**: ninguna falló, ni por separación ni por matriz singular. Se calcularon los IC percentil y BCa (Efron, 1987), con la aceleración obtenida de un jackknife exacto de 21.000 reajustes y una implementación validada contra SciPy. El error Monte Carlo de los extremos es menor que 1 % de la amplitud del IC, y las medias y percentiles se estabilizan antes de 2.000 remuestras. Criterios fijados de antemano: **robusto** si el IC BCa excluye 0, menos de 1 % de las remuestras cambian de signo y el EE y el sesgo bootstrap coinciden con los de Wald (±10 %); **inestable** si el IC incluye 0 o hay ≥ 5 % de cambios de signo; **sensible** en otro caso.
+Se remuestrearon los 21.000 clientes de entrenamiento **10.000 veces** con reemplazo, y en cada remuestra se reajustó el modelo final con especificación y escala fijas (Efron y Tibshirani, 1993). Las **10.000 remuestras convergieron**: ninguna falló por separación ni por matriz singular. El error Monte Carlo de los extremos es como máximo 1 % de la amplitud del IC.
+
+Los criterios se fijaron de antemano:
+- **robusto:** el IC BCa excluye 0, menos de 1 % de las remuestras cambian de signo, y el EE y el sesgo bootstrap coinciden con los de Wald (±10 %);
+- **inestable:** el IC incluye 0 o hay ≥ 5 % de cambios de signo;
+- **sensible:** cualquier otro caso.
 
 Tabla: Modelo final: IC tradicional (Wald) y bootstrap BCa (B = 10.000) de β y del OR. Razón = EE bootstrap / EE Wald.
 
 | Predictor | Coef. | IC trad. | IC boot. | OR | IC boot. OR | Razón | Estabilidad |
 |---|---:|---:|---:|---:|---:|---:|---|
-| PAY_0 = 1 | 0,645 | [0,534; 0,755] | [0,533; 0,754] | 1,91 | [1,70; 2,13] | 1,01 | Robusto |
-| PAY_0 ≥ 2 | 2,168 | [2,055; 2,281] | [2,047; 2,281] | 8,74 | [7,75; 9,79] | 1,03 | Robusto |
-| PAY_3 ≥ 2 | 0,736 | [0,628; 0,844] | [0,625; 0,842] | 2,09 | [1,87; 2,32] | 1,01 | Robusto |
-| log pago sep. | −0,198 | [−0,239; −0,157] | [−0,241; −0,157] | 0,82 | [0,79; 0,85] | 1,02 | Robusto |
-| log límite | −0,219 | [−0,258; −0,180] | [−0,259; −0,180] | 0,80 | [0,77; 0,84] | 1,02 | Robusto |
-| log pago ago. | −0,056 | [−0,096; −0,016] | [−0,097; −0,016] | 0,95 | [0,91; 0,98] | 1,00 | Robusto |
+| PAY_0 ≥ 2 | 2,153 | [2,038; 2,267] | [2,031; 2,265] | 8,61 | [7,62; 9,64] | 1,03 | Robusto |
+| PAY_3 ≥ 2 | 0,728 | [0,620; 0,837] | [0,616; 0,836] | 2,07 | [1,85; 2,31] | 1,01 | Robusto |
+| PAY_0 = 1 | 0,648 | [0,536; 0,759] | [0,536; 0,760] | 1,91 | [1,71; 2,14] | 1,01 | Robusto |
+| log límite | −0,206 | [−0,249; −0,164] | [−0,250; −0,163] | 0,81 | [0,78; 0,85] | 1,03 | Robusto |
+| log pago sep. | −0,197 | [−0,239; −0,155] | [−0,240; −0,155] | 0,82 | [0,79; 0,86] | 1,02 | Robusto |
+| Soltero/a | −0,172 | [−0,257; −0,087] | [−0,257; −0,085] | 0,84 | [0,77; 0,92] | 1,01 | Robusto |
+| Mujer | −0,142 | [−0,217; −0,066] | [−0,220; −0,069] | 0,87 | [0,80; 0,93] | 0,99 | Robusto |
+| log pago ago. | −0,064 | [−0,106; −0,023] | [−0,106; −0,023] | 0,94 | [0,90; 0,98] | 1,00 | Robusto |
 | Edad | 0,055 | [0,013; 0,097] | [0,011; 0,097] | 1,06 | [1,01; 1,10] | 1,02 | Robusto |
-| Mujer | −0,146 | [−0,221; −0,071] | [−0,223; −0,073] | 0,86 | [0,80; 0,93] | 0,99 | Robusto |
-| Soltero/a | −0,170 | [−0,255; −0,085] | [−0,255; −0,084] | 0,84 | [0,78; 0,92] | 1,01 | Robusto |
-| Civil: otros | −0,133 | [−0,456; 0,190] | [−0,478; 0,199] | 0,88 | [0,62; 1,22] | 1,05 | Inestable |
-| Educ.: universidad | −0,026 | [−0,112; 0,060] | [−0,113; 0,057] | 0,97 | [0,89; 1,06] | 0,99 | Inestable |
-| Educ.: secundaria | −0,109 | [−0,226; 0,007] | [−0,225; 0,010] | 0,90 | [0,80; 1,01] | 1,01 | Inestable |
-| Educ.: otros | −1,265 | [−1,743; −0,786] | [−1,759; −0,803] | 0,28 | [0,17; 0,45] | 1,02 | Sensible |
+| Educ.: otros | −1,279 | [−1,759; −0,800] | [−1,773; −0,817] | 0,28 | [0,17; 0,44] | 1,02 | Sensible |
+| Civil: otros | −0,136 | [−0,459; 0,187] | [−0,481; 0,194] | 0,87 | [0,62; 1,21] | 1,05 | Inestable |
+| Educ.: secundaria | −0,117 | [−0,234; 0,000] | [−0,233; 0,004] | 0,89 | [0,79; 1,00] | 1,01 | Inestable |
+| Utilización | 0,035 | [−0,008; 0,078] | [−0,010; 0,078] | 1,04 | [0,99; 1,08] | 1,01 | Inestable |
+| Educ.: universidad | −0,032 | [−0,119; 0,054] | [−0,119; 0,051] | 0,97 | [0,89; 1,05] | 0,99 | Inestable |
 
-La razón entre ambos EE está entre 0,99 y 1,05 en los 14 parámetros: con *n* = 21.000 la aproximación normal de Wald es fiable y los IC BCa casi coinciden con los tradicionales (Figura 3). Los diez parámetros robustos incluyen todo el comportamiento de pago. Las inestables son educación universitaria y secundaria (27 % y 3 % de cambios de signo) y estado civil «otros» (21 %). Este bootstrap mide la estabilidad del **modelo elegido**. La incertidumbre del **procedimiento de selección** se midió aparte: el stepwise repetido en 200 remuestras reproduce exactamente el modelo final solo en 31 % de los casos (29 modelos distintos). PAY_0, PAY_3, límite, pago de septiembre y educación entran siempre; sexo y estado civil, en 96–99 %; pago de agosto y edad, en ≈ 76 %. Los coeficientes del núcleo son estables; la frontera del modelo, no.
+La razón entre el EE bootstrap y el de Wald está entre 0,99 y 1,05: con *n* = 21.000 la aproximación normal es fiable y los IC BCa casi coinciden con los tradicionales (Figura 3). Diez de los 15 parámetros son robustos: los nueve predictores marcados en la tabla, que incluyen todo el comportamiento de pago, y el intercepto. Son inestables:
+- educación universitaria y secundaria (23 % y 3 % de cambios de signo);
+- estado civil «otros» (20 %);
+- la utilización (6 %), el último bloque que admitió el AIC.
 
-![Forest plot de los OR con IC 95 % de Wald y bootstrap BCa (B = 10.000), y amplitud de ambos intervalos en la escala de β. Notebook §7.4.](S3/resultados/figuras/bootstrap_forest.png){0.72}
+Este bootstrap mide la estabilidad del **modelo elegido**. La incertidumbre del **procedimiento de selección** se midió aparte: el stepwise repetido en 200 remuestras reproduce el modelo final exacto en 17 % de los casos. PAY_0, PAY_3, límite, pago de septiembre, sexo y educación entran siempre; la utilización, en 64 %. Los coeficientes del núcleo son estables; la frontera del modelo, no.
 
-# 6. Diagnóstico del modelo final
+![Forest plot de los OR con IC 95 % de Wald y bootstrap BCa (B = 10.000), y amplitud de ambos intervalos en la escala de β. Notebook §7.4.](S3/resultados/figuras/bootstrap_forest.png){0.60}
+
+## 3.5 Diagnóstico del modelo final
 
 > Notebook §8; tablas `vif_modelo_final.csv`, `linealidad_logit.csv`, `influyentes_modelo_final.csv` y `sensibilidad_particion_agrupada.csv`.
 
-**Multicolinealidad:** VIF ≤ 1,52 (Kutner et al., 2005). **Linealidad en el logit:** log límite y edad son lineales (contraste spline frente a lineal: *p* = 0,998 y 0,50). Los pagos no lo son: para el pago de septiembre, un spline cúbico mejora el ajuste (*p* = 0,002; Box–Tidwell *p* = 0,001), aunque BIC no lo justifica (ΔBIC = +7,8). La causa son los clientes con pago cero, más riesgosos que lo que proyecta la recta; una indicadora de pago cero tiene OR = 0,69, pero empeora el BIC y la AUC cambia menos de 0,001. Se conservó la especificación preespecificada y la no linealidad queda como limitación, porque explica parte de la descalibración. **Influencia:** la distancia de Cook máxima es 0,0041 (umbral 1) y excluir un cliente cambia un coeficiente como máximo 0,24 EE (jackknife exacto). Los casos de mayor influencia son incumplidores con probabilidad estimada ≈ 0,03, «sorpresas» y no errores de registro. Los clientes influyentes del jackknife de S2 pierden relevancia aquí (el mejor ubicado está en el rango 158 de Cook) porque la escala logarítmica neutraliza los extremos. No se eliminó ninguna observación. **Residuos:** los residuos agrupados quedan dentro de ±2 EE salvo en probabilidades intermedias, el mismo patrón de la calibración. **Sobreajuste e independencia:** la AUC es 0,768 en entrenamiento, 0,766 en validación cruzada y 0,762 en prueba; una validación agrupada que impide que un perfil idéntico quede a ambos lados da la misma AUC (0,765) que la no agrupada; cada fila es un cliente distinto.
+- **Multicolinealidad:** en el modelo final, VIF ≤ 1,57 (Kutner et al., 2005). Es otro cálculo que el de la Metodología (máximo 1,86): aquel usa las variables originales con una sola factura; este, los predictores transformados del modelo final.
+- **Linealidad en el logit:** log límite y edad son lineales (*p* = 0,985 y 0,48). Los pagos no: para el de septiembre, un spline mejora el ajuste (Box–Tidwell *p* = 0,002), aunque BIC no lo justifica (ΔBIC = +5,6). La causa son los clientes con pago cero; queda como limitación y explica parte de la descalibración.
+- **Influencia:** la distancia de Cook máxima es 0,0039 y excluir un cliente cambia un coeficiente como máximo en 0,24 EE (jackknife exacto). Los casos más influyentes son incumplidores con probabilidad estimada baja: «sorpresas», no errores de registro. Los influyentes de S2 pierden relevancia (el mejor ubicado está en el rango 96 de Cook) porque la escala logarítmica neutraliza los extremos. No se eliminó ninguna observación.
+- **Residuos:** los residuos agrupados quedan dentro de ±2 EE salvo en probabilidades intermedias, el mismo patrón de la calibración.
+- **Independencia:** una validación agrupada por perfil da la misma AUC (0,765) que la no agrupada.
 
-# 7. Impacto de la imputación en el modelo final
+## 3.6 Impacto de la imputación en el modelo final
 
 > Criterio 4 (9 pts). Notebook §9; tablas `impacto_imputacion_principal.csv` e `impacto_imputacion_sensibilidad.csv`.
 
-La especificación final se reajustó en los 6 escenarios con cada estrategia, manteniendo fijos la partición, las máscaras y la escala, y se evaluó en la **prueba común** (clientes evaluables por todas las estrategias), en la **cobertura operativa** de cada estrategia y en la **prueba completa original**.
+La especificación final se reajustó con los datasets de las tres estrategias y con la base original, manteniendo fijos la partición, las máscaras y la escala. Se evaluó en la prueba común, con los clientes que todas las estrategias pueden puntuar.
 
-Tabla: Impacto en el modelo final, escenario MAR 10 %. Coeficiente de log pago en escala común (EE ≈ 0,021).
+Tabla: Impacto en el modelo final, escenario MCAR 10 % (datasets A, B y C). Coeficiente de log pago en escala común (EE ≈ 0,021).
 
-| Indicador | Original | Eliminación | Mediana | Regresión |
+| Indicador | Original | A: eliminación | B: mediana | C: regresión |
 |---|---:|---:|---:|---:|
-| n entrenamiento / cobertura en prueba | 21.000 / 100 % | 18.847 / 89,7 % | 21.000 / 100 % | 21.000 / 100 % |
-| β log pago sep. | −0,198 | −0,225 | −0,207 | −0,218 |
-| AUC prueba común | 0,753 | 0,753 | 0,753 | 0,753 |
+| n entrenamiento / cobertura en prueba | 21.000 / 100,0 % | 18.927 / 89,3 % | 21.000 / 100,0 % | 21.000 / 100,0 % |
+| β log pago sep. | −0,199 | −0,205 | −0,183 | −0,197 |
+| OR PAY_0 ≥ 2 | 8,63 | 8,69 | 8,80 | 8,61 |
+| AUC prueba común | 0,759 | 0,759 | 0,758 | 0,759 |
+| Accuracy prueba común | 0,819 | 0,819 | 0,820 | 0,819 |
 | AUC prueba completa original | 0,762 | 0,762 | 0,762 | 0,762 |
 
-El tratamiento de los faltantes cambia poco los OR y casi nada la AUC (diferencias < 0,001 en todos los escenarios). Las diferencias relevantes son dos. (i) La **eliminación** deja sin puntaje al 10,3 % de la prueba, justamente a los clientes de mayor riesgo, y bajo MAR 20 % aleja el coeficiente a −0,237 (≈ 2 EE). (ii) La **mediana** atenúa el coeficiente a medida que crecen los faltantes (−0,172 con MCAR 20 %), el sesgo hacia cero típico del error de medición. La **regresión** se mantiene más cerca del original (−0,201 con MCAR 20 %) con cobertura completa. **Recomendación:** en la base actual, no imputar. Con datos futuros incompletos, imputar por regresión ajustada en entrenamiento, preferentemente múltiple (Rubin, 1987); usar la mediana solo con < 5 % de faltantes; evitar la eliminación en producción; y registrar el patrón de pérdida para evaluar MNAR.
+Con MCAR 10 %, la regresión deja el coeficiente del pago a 0,05 EE del original, y la eliminación, a 0,3 EE. La mediana lo atenúa (≈ 0,8 EE), y con MCAR 20 % llega a −0,171, el sesgo hacia cero típico del error de medición. La AUC casi no cambia: las estrategias difieren como máximo en 0,0014 en los seis escenarios. La diferencia práctica es la cobertura: la eliminación deja sin puntaje al 10,7 % de la prueba. Bajo MAR 20 %, además, aleja el coeficiente a −0,240 (≈ 2 EE). **Conclusión:** la estrategia de imputación no cambia las conclusiones del modelo, y la regresión es la recomendada.
 
-# 8. Integración y decisión operativa
+## 3.7 Decisión operativa a igual capacidad
 
 > Notebook §10; tablas `priorizacion_capacidad.csv`, `priorizacion_diferencia_bootstrap.csv` y `matriz_integracion.csv`.
 
-Se comparó cuántos incumplimientos identifica cada estrategia si cobranza solo puede revisar *C* clientes, con las capacidades de S2 (3.130 y 6.818 sobre 30.000) escaladas a la prueba: *C* = 939 y *C* = 2.045. La regla escalonada de S2 revisa primero PAY_0 ≥ 2, luego PAY_0 = 1 y luego el resto; el modelo revisa los *C* clientes de mayor probabilidad. No se usan costos inventados.
+Se comparó cuántos incumplimientos identifica cada estrategia si cobranza solo puede revisar *C* clientes. Se usaron las capacidades de S2 (3.130 y 6.818 sobre 30.000) escaladas a la prueba: *C* = 939 y *C* = 2.045. La regla escalonada de S2 revisa primero PAY_0 ≥ 2, luego PAY_0 = 1 y luego el resto. No se usan costos inventados.
 
 Tabla: Incumplimientos identificados en prueba (1.991 en total) a igual capacidad; diferencia modelo − regla con IC 95 % bootstrap pareado (2.000 remuestras).
 
 | Capacidad | Aleatoria | Regla por atraso (S2) | Modelo final | Diferencia [IC 95 %] |
 |---|---:|---:|---:|---:|
-| *C* = 939 | 207,7 (22,1 %) | 642,4 (68,4 %) | 637 (67,8 %) | −5,4 [−17,3; 17,6] |
-| *C* = 2.045 | 452,4 (22,1 %) | 1.010,4 (49,4 %) | 1.041 (50,9 %) | +30,6 [13,7; 54,5] |
+| *C* = 939 | 207,7 (22,1 %) | 642,4 (68,4 %) | 639 (68,1 %) | −3,4 [−16,1; 15,2] |
+| *C* = 2.045 | 452,4 (22,1 %) | 1.010,4 (49,4 %) | 1.044 (51,1 %) | +33,6 [17,4; 57,8] |
 
-![Curva de ganancia en prueba: incumplimientos identificados según la fracción de cartera priorizada por el modelo final, la regla escalonada de S2 y el azar. Notebook §10.1.](S3/resultados/figuras/priorizacion_ganancia.png){0.62}
+![Curva de ganancia en prueba: incumplimientos identificados según la fracción de cartera priorizada por el modelo final, la regla escalonada de S2 y el azar. Notebook §10.1.](S3/resultados/figuras/priorizacion_ganancia.png){0.50}
 
-**Decisión.** Con capacidad para revisar solo a los clientes con atraso grave, la regla PAY_0 ≥ 2 es tan efectiva como el modelo y más transparente. Cuando la capacidad supera ese grupo, el modelo debe ordenar al resto: identifica 30,6 incumplimientos más (≈ 3 %) con el mismo esfuerzo, porque combina el historial de julio, los pagos y el límite en vez de elegir al azar dentro de los estratos (Figura 4). La matriz de integración del notebook (§10.2) conecta cada resultado: el atraso de S1 (RR 3,64), validado en S2, es en S3 un OR de 8,74 [7,75; 9,79], robusto, y es el primer filtro de cobranza; el límite (robusto en S2) es un OR de 0,80 por DE, pero lo fija el propio banco, por lo que no debe leerse como causa; los pagos (sensibles en escala original en S2) son estables en escala log, con rendimientos decrecientes; y las demográficas aportan poco y requieren revisión legal y de equidad antes de usarse en decisiones individuales.
+# 4. Discusión
 
-# 9. Conclusiones y limitaciones
+**Cómo cada fase informó la siguiente.**
 
-El ciclo S1 → S2 → S3 se cierra con un resultado consistente: **el atraso reciente y su persistencia son la señal dominante del incumplimiento**, y el límite y el monto pagado la moderan. Un modelo logístico de 14 parámetros, elegido por validación cruzada con una regla preespecificada, ordena la cartera con AUC 0,762 en prueba, coeficientes estables en 10.000 remuestras bootstrap y diagnósticos sin colinealidad, influencia ni sobreajuste. En la práctica, conviene una política escalonada: la regla de atraso cuando la capacidad es pequeña y el modelo cuando es mayor. Con faltantes futuros, la imputación por regresión preserva mejor los coeficientes y la cobertura que la mediana o la eliminación.
+- **Atraso de septiembre:** S1 lo identificó (RR 3,64) y S2 lo validó como robusto. En S3 tiene un OR de 8,61 (IC BCa [7,62; 9,64]; el de Wald de la Tabla 2 es casi igual), robusto en el bootstrap.
+- **Límite:** robusto en S2. En S3 tiene un OR de 0,81 por DE, pero lo fija el propio banco, así que no debe leerse como causa.
+- **Pagos:** sensibles a los extremos en S2. Por eso se usaron en escala log, donde son estables.
+- **Correlaciones de S1:** guiaron los predictores de la imputación.
+- **Recomendaciones de S2:** las capacidades, la regla escalonada y la codificación de PAY_0 por gravedad vienen de ahí.
 
-**Limitaciones.** (1) Datos de un banco, seis meses de 2005; la prueba no es una validación externa, porque S1–S2 usaron toda la base. (2) Asociaciones observacionales, no causales; el límite es una decisión del banco. (3) Calibración imperfecta y no linealidad del pago cerca de cero: antes de usar las probabilidades para provisiones habría que recalibrar con datos nuevos. (4) La selección es incierta en la periferia del modelo. (5) Sin costos reales, el umbral y la capacidad son decisiones de negocio. (6) El experimento de faltantes es simulado y está pendiente de confirmación por el docente. (7) Sexo y estado civil no deberían usarse para decisiones individuales sin una revisión legal y de equidad; el modelo sin demográficas pierde solo 0,003 de AUC.
+Ningún resultado de S3 contradice a S1 o S2. Lo que S3 agrega es la combinación de señales y su incertidumbre: el atraso de julio desplaza al de agosto, y la frontera del modelo es inestable aunque el núcleo no lo sea.
+
+**Alcances y limitaciones.**
+
+- Datos de un banco y seis meses de 2005. La prueba no es una validación externa, porque S1 y S2 usaron toda la base.
+- Los faltantes son simulados (MCAR, por la regla del curso), así que no prueban qué ocurriría con faltantes reales MAR o MNAR.
+- Son asociaciones observacionales, no efectos causales.
+- La calibración es imperfecta y el pago no es lineal cerca de cero: antes de usar las probabilidades para provisiones habría que recalibrar con datos nuevos.
+- La selección es incierta en la periferia del modelo.
+- Sin costos reales, el umbral, la ponderación y la capacidad son decisiones de negocio.
+- Sexo y estado civil no deberían usarse para decisiones individuales sin una revisión legal y de equidad; excluirlos cuesta poco (§3.3).
+
+# 5. Conclusiones y recomendaciones
+
+- **El atraso reciente y su persistencia son la señal dominante del incumplimiento**; el límite y el monto pagado la moderan. El resultado de S1, validado en S2, se sostiene en un modelo multivariado con coeficientes estables.
+- **Modelo recomendado:** logística de 15 parámetros elegida por validación cruzada (AUC 0,762 en prueba), con clases ponderadas para clasificar (recall 0,560). Si se prefiere un modelo más simple, el reducido por BIC (11 parámetros) rinde prácticamente igual.
+- **Política de cobranza escalonada:** con capacidad pequeña, la regla PAY_0 ≥ 2, más transparente e igual de efectiva; con más capacidad, el modelo para ordenar al resto (+33,6 incumplimientos con *C* = 2.045).
+- **Datos incompletos:** imputar por regresión, ajustada en entrenamiento y preferentemente múltiple (Rubin, 1987). Evitar la eliminación en producción y registrar el patrón de pérdida.
+- **Próximos pasos:** validar con otra cartera o período, modelar el pago cero con un término propio y recalibrar, incorporar los costos reales de cada error para fijar el umbral y revisar la equidad antes de usar variables demográficas.
 
 # Referencias
 
@@ -166,4 +257,4 @@ El ciclo S1 → S2 → S3 se cierra con un resultado consistente: **el atraso re
 - Rubin, D. B. (1987). *Multiple imputation for nonresponse in surveys*. Wiley.
 - Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473–2480.
 
-**Declaración de uso de IA.** Se usó un asistente de IA (Claude, de Anthropic) para proponer la estructura del notebook, redactar código y borradores y revisar la coherencia entre cifras. El grupo es responsable de verificar y defender cada resultado; todas las cifras provienen de la ejecución del notebook en el repositorio {{REPO}}.
+**Declaración de uso de IA.** Conforme a las normas de integridad académica de la UNAB, el equipo usó IA generativa, entre ellas Claude (Anthropic), para proponer la estructura del notebook, redactar código y borradores y revisar la coherencia entre cifras. Las herramientas no aportaron datos ni resultados: todas las cifras provienen de la ejecución del notebook en el repositorio {{REPO}} (commit `{{COMMIT}}`). El equipo validó los procedimientos y es responsable de cada resultado.

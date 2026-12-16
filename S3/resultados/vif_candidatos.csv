@@ -1,0 +1,31 @@
+escenario,variable,VIF
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",LIMIT_BAL,1.372
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",AGE,1.022
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",PAY_0,1.859
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",PAY_2,1.979
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT1,12.919
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT2,19.314
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT3,10.384
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT4,12.991
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT5,16.254
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",BILL_AMT6,10.107
+"(a) seis facturas + límite, edad, PAY_0, PAY_2 y pago sep.",PAY_AMT1,1.318
+"(b) una factura (BILL_AMT1), PAY_0 y PAY_2",BILL_AMT1,1.06
+"(b) una factura (BILL_AMT1), PAY_0 y PAY_2",PAY_0,1.823
+"(b) una factura (BILL_AMT1), PAY_0 y PAY_2",PAY_2,1.862
+(c) candidatos transformados de §4.2,pay0_1,2.014
+(c) candidatos transformados de §4.2,pay0_2mas,1.743
+(c) candidatos transformados de §4.2,pay2_2mas,3.458
+(c) candidatos transformados de §4.2,pay3_2mas,2.256
+(c) candidatos transformados de §4.2,z_log_limite,1.461
+(c) candidatos transformados de §4.2,z_log_pago1,2.003
+(c) candidatos transformados de §4.2,z_log_pago2,1.713
+(c) candidatos transformados de §4.2,z_slog_factura1,2.838
+(c) candidatos transformados de §4.2,z_utilizacion,2.051
+(c) candidatos transformados de §4.2,z_edad,1.383
+(c) candidatos transformados de §4.2,mujer,1.031
+(c) candidatos transformados de §4.2,edu_univ,1.368
+(c) candidatos transformados de §4.2,edu_secund,1.414
+(c) candidatos transformados de §4.2,edu_otros,1.036
+(c) candidatos transformados de §4.2,civil_soltero,1.331
+(c) candidatos transformados de §4.2,civil_otros,1.024
