@@ -190,7 +190,8 @@ Tabla: Impacto en el modelo final, escenario MCAR 10 % (datasets A, B y C). Coef
 |---|---:|---:|---:|---:|
 | n entrenamiento / cobertura en prueba | 21.000 / 100,0 % | 18.927 / 89,3 % | 21.000 / 100,0 % | 21.000 / 100,0 % |
 | β log pago sep. | −0,199 | −0,205 | −0,183 | −0,197 |
-| OR PAY_0 ≥ 2 | 8,63 | 8,69 | 8,80 | 8,61 |
+| OR PAY_0 ≥ 2 [IC 95 %] | 8,63 [7,70; 9,67] | 8,69 [7,70; 9,79] | 8,80 [7,85; 9,86] | 8,61 [7,68; 9,65] |
+| OR log pago sep. [IC 95 %] | 0,82 [0,79; 0,85] | 0,82 [0,78; 0,85] | 0,83 [0,80; 0,87] | 0,82 [0,79; 0,86] |
 | AUC prueba común | 0,759 | 0,759 | 0,758 | 0,759 |
 | Accuracy prueba común | 0,819 | 0,819 | 0,820 | 0,819 |
 | AUC prueba completa original | 0,762 | 0,762 | 0,762 | 0,762 |
