@@ -18,7 +18,7 @@ resultados integrados, discusión y conclusiones.
 
 - **El atraso es la señal dominante:** un atraso grave en septiembre multiplica por 8,6 las chances de incumplir, y uno en julio, por 2,1. Un límite y un pago mayores las reducen. Estos efectos son estables en el bootstrap.
 - **El modelo ordena bien la cartera:** el modelo final (stepwise por AIC) tiene AUC 0,762 en prueba, sin sobreajuste. Con clases ponderadas detecta el 56 % de los incumplimientos (34 % sin ponderar), a cambio de más falsas alarmas.
-- **La imputación no cambia las conclusiones:** los coeficientes principales se mueven menos de 0,1 EE respecto de la base completa.
+- **La imputación no cambia las conclusiones** en los escenarios evaluados: con MCAR 10 %, los coeficientes principales se mueven menos de 0,1 EE respecto de la base completa.
 
 **Qué decisión tomar.** Una política de cobranza escalonada. Si la capacidad alcanza solo para los clientes con atraso grave, basta la regla PAY_0 ≥ 2: rinde igual que el modelo y es más transparente. Con más capacidad, conviene que el modelo ordene al resto: con 2.045 revisiones identifica 33,6 incumplimientos más (IC 95 % [17,4; 57,8]) con el mismo esfuerzo.
 
@@ -36,7 +36,7 @@ Se usa la misma base de S1 y S2 (`UCI_Credit_Card.csv`; Yeh y Lien, 2009), verif
 
 **Datos y partición.** Partición 70/30 estratificada por incumplimiento (semilla 5012026, la misma de la Formativa 2): 21.000 clientes de entrenamiento y 9.000 de prueba, ambos con 22,12 % de incumplimiento. Todo lo que aprende de los datos (imputador, escalado, selección, umbral) se ajusta solo con entrenamiento. La prueba evalúa el procedimiento, pero no es una validación externa (ver Alcances y limitaciones).
 
-**Faltantes.** La base no tiene faltantes. Siguiendo la regla del curso, se borró al azar (MCAR) el 10 % del pago de septiembre (PAY_AMT1), guardando los valores originales. Se compararon tres estrategias: eliminación, mediana e imputación por regresión lineal múltiple con cuatro predictores elegidos por las correlaciones de S1. La estrategia elegida define el dataset de modelamiento. MAR y 5 % / 20 % de faltantes quedan como sensibilidad (Rubin, 1976; Little y Rubin, 2019).
+**Faltantes.** La base no tiene faltantes. Siguiendo la regla del curso, se borró al azar (MCAR) el 10 % del pago de septiembre (PAY_AMT1), guardando los valores originales. Se compararon tres estrategias: eliminación, mediana e imputación por regresión lineal con cuatro predictores elegidos por las correlaciones de S1. La estrategia elegida define el dataset de modelamiento. MAR y 5 % / 20 % de faltantes quedan como sensibilidad (Rubin, 1976; Little y Rubin, 2019).
 
 **Variables.**
 
@@ -66,7 +66,7 @@ Se usa la misma base de S1 y S2 (`UCI_Credit_Card.csv`; Yeh y Lien, 2009), verif
 
 El análisis de calidad de S1, verificado en la base, confirma 0 faltantes en las 25 columnas. Los códigos PAY −2, −1 y 0, las facturas negativas y los pagos cero son datos válidos, no faltantes. Se eligió PAY_AMT1 porque está en todos los modelos y es predecible; LIMIT_BAL se descartó porque es casi impredecible con las demás variables (R² = 0,06).
 
-**Imputación por regresión.** Se modeló log(1 + PAY_AMT1) con cuatro predictores: la factura de agosto (la que se paga en septiembre; ρ = 0,64 en S1), el pago de agosto (ρ = 0,51), el log del límite y el atraso de septiembre. *Y* no se usa. Con 18.927 casos completos de entrenamiento, R² = 0,591. Los coeficientes son significativos también con errores robustos HC3 (MacKinnon y White, 1985) y los VIF son ≤ 1,38. Se rechaza la homocedasticidad (Breusch–Pagan, *p* < 0,001) y los residuos son asimétricos (−0,865) por los 5.249 pagos iguales a cero; ningún punto es influyente (Cook máx. = 0,023).
+**Imputación por regresión.** Se modeló log(1 + PAY_AMT1) con cuatro predictores: la factura de agosto (la que se paga en septiembre; ρ = 0,64 en S1), el pago de agosto (ρ = 0,51), el log del límite y el atraso de septiembre. *Y* no se usa. Es una imputación **única** (un valor por faltante), no la imputación múltiple de Rubin, que genera varios datasets para propagar la incertidumbre. Con 18.927 casos completos de entrenamiento, R² = 0,591. Los coeficientes son significativos también con errores robustos HC3 (MacKinnon y White, 1985) y los VIF son ≤ 1,38. Se rechaza la homocedasticidad (Breusch–Pagan, *p* < 0,001) y los residuos son asimétricos (−0,865) por los 5.249 pagos iguales a cero; ningún punto es influyente (Cook máx. = 0,023).
 
 Tabla: Tres estrategias en el escenario principal (MCAR 10 %, entrenamiento). MAE y RMSE frente al valor oculto, en escala log(1 + x); KS = distancia de Kolmogorov–Smirnov a la distribución original.
 
@@ -110,7 +110,7 @@ El stepwise por AIC llegó al mismo modelo que el mínimo AIC global. Su último
 
 > Notebook §6; tablas `metricas_tres_modelos.csv`, `metricas_ponderadas.csv`, `validacion_cruzada.csv`, `decision_modelo_final.csv` y `calibracion_deciles.csv`.
 
-Tabla: Desempeño en prueba (n = 9.000). AUC de validación cruzada 5 × 2 en entrenamiento, repitiendo selección y escalado en cada pliegue. Recall sin ponderar con umbral 0,50; las cuatro últimas columnas, con clases ponderadas (peso 2,26) y umbral 0,50.
+Tabla: Desempeño en prueba (n = 9.000). AUC de validación cruzada 5 × 2 en entrenamiento, repitiendo selección y escalado en cada pliegue (la imputación, que no usa *Y*, se ajustó una vez con todo el entrenamiento). Recall sin ponderar con umbral 0,50; las cuatro últimas columnas, con clases ponderadas (peso 2,26) y umbral 0,50.
 
 | Modelo | ROC-AUC | PR-AUC | AUC VC | Recall | Recall pond. | Precisión pond. | F1 pond. | Accuracy pond. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -119,7 +119,7 @@ Tabla: Desempeño en prueba (n = 9.000). AUC de validación cruzada 5 × 2 en en
 | 3 (BIC) | 0,760 | 0,517 | 0,763 | 0,342 | 0,553 | 0,483 | 0,515 | 0,770 |
 | Clase mayoritaria | 0,500 | 0,221 | — | 0,000 | — | — | — | 0,779 |
 
-**Elección.** El modelo 2 tiene la mayor AUC de validación cruzada (0,766) y el umbral de 1 EE es 0,764. El modelo 3 (0,763) queda justo por debajo: su diferencia pareada es −0,0027 (EE 0,0006). **El modelo final es el modelo 2 (stepwise por AIC, 15 parámetros)**, prácticamente equivalente al reducido. No hay sobreajuste: la AUC es 0,767 en entrenamiento, 0,766 en validación cruzada y 0,762 en prueba. Sin edad, sexo, educación ni estado civil, la AUC de validación cruzada sería 0,763 (−0,0029): excluir las demográficas por equidad costaría poco.
+**Elección.** El modelo 2 tiene la mayor AUC de validación cruzada (0,766) y el umbral de 1 EE es 0,764. El modelo 3 (0,763) queda justo por debajo: su diferencia pareada es −0,0027 (EE 0,0006). **El modelo final es el modelo 2 (stepwise por AIC, 15 parámetros)**, prácticamente equivalente al reducido. La proximidad entre las AUC de entrenamiento (0,767), validación cruzada (0,766) y prueba (0,762) no muestra indicios relevantes de sobreajuste bajo este esquema de evaluación. La imputación no se reajustó dentro de cada pliegue; como no usa *Y* y la AUC en prueba es la misma con la base sin faltantes (0,762; §3.6), su efecto sobre la validación cruzada es despreciable. Sin edad, sexo, educación ni estado civil, la AUC de validación cruzada sería 0,763 (−0,0029): excluir las demográficas por equidad costaría poco.
 
 **Clasificación.** Con umbral 0,50, los modelos sin ponderar casi no superan a la clase mayoritaria en accuracy (≈ 0,818 frente a 0,779) y detectan un tercio de los incumplimientos. **Con clases ponderadas** (Figura 2), el modelo final detecta en prueba 1.114 de los 1.991 incumplimientos (recall 0,560) con precisión 0,476: uno de cada dos alertados incumple. A cambio, los falsos positivos suben de 324 a 1.226.
 
@@ -196,7 +196,7 @@ Tabla: Impacto en el modelo final, escenario MCAR 10 % (datasets A, B y C). Coef
 | Accuracy prueba común | 0,819 | 0,819 | 0,820 | 0,819 |
 | AUC prueba completa original | 0,762 | 0,762 | 0,762 | 0,762 |
 
-Con MCAR 10 %, la regresión deja el coeficiente del pago a 0,05 EE del original, y la eliminación, a 0,3 EE. La mediana lo atenúa (≈ 0,8 EE), y con MCAR 20 % llega a −0,171, el sesgo hacia cero típico del error de medición. La AUC casi no cambia: las estrategias difieren como máximo en 0,0014 en los seis escenarios. La diferencia práctica es la cobertura: la eliminación deja sin puntaje al 10,7 % de la prueba. Bajo MAR 20 %, además, aleja el coeficiente a −0,240 (≈ 2 EE). **Conclusión:** la estrategia de imputación no cambia las conclusiones del modelo, y la regresión es la recomendada.
+Con MCAR 10 %, la regresión deja el coeficiente del pago a 0,05 EE del original, y la eliminación, a 0,3 EE. La mediana lo atenúa (≈ 0,8 EE), y con MCAR 20 % llega a −0,171, el sesgo hacia cero típico del error de medición. La AUC casi no cambia: las estrategias difieren como máximo en 0,0014 en los seis escenarios. La diferencia práctica es la cobertura: la eliminación deja sin puntaje al 10,7 % de la prueba. Bajo MAR 20 %, además, aleja el coeficiente a −0,240 (≈ 2 EE). **Conclusión:** en los escenarios evaluados, la estrategia no cambia el desempeño predictivo y, con MCAR, tampoco los coeficientes principales; los coeficientes sí son sensibles al mecanismo de pérdida (eliminación bajo MAR 20 %). La regresión es la recomendada.
 
 ## 3.7 Decisión operativa a igual capacidad
 
@@ -240,7 +240,7 @@ Ningún resultado de S3 contradice a S1 o S2. Lo que S3 agrega es la combinació
 - **El atraso reciente y su persistencia son la señal dominante del incumplimiento**; el límite y el monto pagado la moderan. El resultado de S1, validado en S2, se sostiene en un modelo multivariado con coeficientes estables.
 - **Modelo recomendado:** logística de 15 parámetros elegida por validación cruzada (AUC 0,762 en prueba), con clases ponderadas para clasificar (recall 0,560). Si se prefiere un modelo más simple, el reducido por BIC (11 parámetros) rinde prácticamente igual.
 - **Política de cobranza escalonada:** con capacidad pequeña, la regla PAY_0 ≥ 2, más transparente e igual de efectiva; con más capacidad, el modelo para ordenar al resto (+33,6 incumplimientos con *C* = 2.045).
-- **Datos incompletos:** imputar por regresión, ajustada en entrenamiento y preferentemente múltiple (Rubin, 1987). Evitar la eliminación en producción y registrar el patrón de pérdida.
+- **Datos incompletos:** imputar por regresión ajustada en entrenamiento y, en producción, pasar a imputación múltiple (varios datasets imputados con ruido, combinados con las reglas de Rubin, 1987) para propagar la incertidumbre de los faltantes. Evitar la eliminación en producción y registrar el patrón de pérdida.
 - **Próximos pasos:** validar con otra cartera o período, modelar el pago cero con un término propio y recalibrar, incorporar los costos reales de cada error para fijar el umbral y revisar la equidad antes de usar variables demográficas.
 
 # Referencias
